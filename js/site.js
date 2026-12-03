@@ -80,7 +80,8 @@
         }
     }
 
-    // Objet en 3D (page Exemples) : son module se charge quand la scène approche de l'écran (400 px avant).
+    // Objet en 3D (page Exemples) : son module se charge quand la scène approche de l'écran (1200 px avant) ;
+    // son fichier est téléchargé dès que la page est au repos, pour être déjà là à ce moment.
     // Sans ce script, sans module, sans WebGL ou sur un appareil modeste, l'image de secours reste, sans erreur.
     var scenes3d = document.querySelectorAll('[data-scene-3d]');
     var scriptSite = document.currentScript;
@@ -90,12 +91,25 @@
         || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
     if (scenes3d.length && scriptSite && 'IntersectionObserver' in window && (captureTasse || !modeste)) {
         var moduleCharge = false;
+        var adresse = scriptSite.src.replace(/site\.js(\?.*)?$/, 'tasse-3d/tasse.min.js$1');
+        // Téléchargement anticipé, sans rien exécuter ; un navigateur qui ne connaît pas « modulepreload » l'ignore.
+        var avancer = function () {
+            var avance = document.createElement('link');
+            avance.rel = 'modulepreload';
+            avance.href = adresse;
+            document.head.appendChild(avance);
+        };
+        var auRepos = function () {
+            if (window.requestIdleCallback) window.requestIdleCallback(avancer, { timeout: 3000 });
+            else window.setTimeout(avancer, 1200);
+        };
+        if (document.readyState === 'complete') auRepos();
+        else window.addEventListener('load', auRepos);
         var approcher = function (figure) {
             figure.setAttribute('data-scene-3d-proche', '');
             if (moduleCharge) { document.dispatchEvent(new Event('scene3d:proche')); return; }
             moduleCharge = true;
             // Un script de type module, posé à la demande : un vieux navigateur l'ignore, et ce script-ci reste lisible partout.
-            var adresse = scriptSite.src.replace(/site\.js(\?.*)?$/, 'tasse-3d/tasse.js$1');
             var module = document.createElement('script');
             module.type = 'module';
             module.src = adresse;
@@ -109,7 +123,7 @@
                     observateur3d.unobserve(entree.target);
                     approcher(entree.target);
                 });
-            }, { rootMargin: '400px 0px' });
+            }, { rootMargin: '1200px 0px' });
             Array.prototype.forEach.call(scenes3d, function (figure) { observateur3d.observe(figure); });
         }
     }

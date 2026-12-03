@@ -365,13 +365,14 @@ export function demarrer(figure, options) {
     };
 
     /* ── Taille, visibilité, préférences ── */
+    let prete = false;   // aucun dessin avant la fin de la préparation : il bloquerait la page
     function ajuster() {
         const l = capture ? 1200 : zone.clientWidth, h = capture ? 1200 : zone.clientHeight;
         if (!l || !h) return;
         renderer.setSize(l, h, false);
         camera.aspect = l / h;
         camera.updateProjectionMatrix();
-        if (!boucle) rendre();
+        if (!boucle && prete) rendre();
     }
     const redim = new ResizeObserver(ajuster);
     const vue = new IntersectionObserver((entrees) => {
@@ -446,6 +447,7 @@ export function demarrer(figure, options) {
     const pret = renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve();
     pret.catch(() => {}).then(() => {
         if (fini) return;
+        prete = true;
         if (capture) {
             // ?capture-tasse=faience : la même image, dans une autre teinte (vérification des quatre émaux)
             const t = new URLSearchParams(location.search).get('capture-tasse');
