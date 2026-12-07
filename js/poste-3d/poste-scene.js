@@ -22,8 +22,8 @@ const TEINTES = [
 ].map((t) => ({ id: t.id, nom: ANGLAIS ? t.en : t.nom }));
 const ZOOMS = [1, 1.3, 1.65];
 
-const ANGLE_REPOS = 0;           // de face au repos
-const ANGLE_ARRIVEE = -0.52;     // à l'arrivée, tourné de 30° : il se tourne vers nous une fois, puis reste de face
+const ANGLE_REPOS = -0.52;       // tourné de 30° en permanence, sans mouvement à l'arrivée
+const ANGLE_ARRIVEE = 0;         // plus de quart de tour à l'arrivée : il est posé directement à son angle
 const ELEVATION = 0.30;          // la caméra regarde le bureau d'un peu au-dessus (23°)
 const ANGLE_MAX = 0.62;          // le glisser ne retourne jamais l'ordinateur
 const ELEV_MAX = 0.14;
@@ -183,7 +183,7 @@ export function demarrer(poste, options) {
 
     const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reduit = mouvementReduit.matches && !capture;
-    // « Arrêter les animations » (pied de page, js/site.js) : ni quart de tour d'arrivée, ni défilement automatique
+    // « Arrêter les animations » (pied de page, js/site.js) : pas de défilement automatique
     const racineHtml = document.documentElement;
     const coupee = racineHtml.classList.contains('ambiance-coupee') && !capture;
     const auDoigt = window.matchMedia('(pointer: coarse)').matches;
@@ -578,7 +578,7 @@ export function demarrer(poste, options) {
     const anims = new Set();
     let visible = capture, ongletVisible = !document.hidden, boucle = false, fini = false, prete = false;
     let dernier = 0, ecranSale = true, invitee = capture || reduit || coupee;
-    let tenu = !(capture || reduit || coupee), animArrivee = null;   // tenu : gardé de profil jusqu'à son quart de tour
+    let tenu = false, animArrivee = null;   // tenu : gardé de profil jusqu'à son quart de tour
 
     function animer(duree, pas, fin) {
         const a = { debut: performance.now(), duree: reduit ? 0 : duree, pas, fin };
