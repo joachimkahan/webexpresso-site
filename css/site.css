@@ -270,28 +270,26 @@ a {
 }
 @media (hover: hover) { .lien-suite:hover { text-decoration-color: currentColor; } }
 
-/* ───────────── 5. En-tête et menu (bandeau papier blanc, rail crème et page active bleu enseigne) ───────────── */
+/* ───────────── 5. En-tête et menu (bandeau beige en haut ; capsule papier blanc flottante au défilement) ───────────── */
 .entete {
     position: sticky;
     top: 0;
     z-index: 40;
-    background: oklch(0.992 0.008 88 / 0.94);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid oklch(0.245 0.022 58 / 0.10);
 }
-/* L'ombre de défilement est une couche à part dont seule l'opacité change (pas d'ombre animée directement). */
-.entete::after {
+.entete::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    box-shadow: 0 12px 28px -14px oklch(0.245 0.022 58 / 0.24);
-    opacity: 0;
+    background: oklch(0.967 0.021 86 / 0.94);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid oklch(0.245 0.022 58 / 0.11);
     transition: opacity var(--survol) var(--ease-out);
 }
-.entete--defil::after { opacity: 1; }
+.entete--defil { pointer-events: none; }
+.entete--defil::before { opacity: 0; }
 
 .entete__dans {
     display: flex;
@@ -305,24 +303,46 @@ a {
     align-items: center;
     flex: none;
     min-height: 44px;
+    transition: opacity var(--survol) var(--ease-out), transform var(--survol) var(--ease-out);
 }
 .logo img { width: clamp(134px, 11vw, 156px); }
 
-/* Rail beige crème dans le bandeau papier blanc : regroupe les six pages avec page active bleu enseigne. */
+/* Capsule papier blanc sur le bandeau beige : regroupe les six pages avec page active bleu enseigne ; reste seule flottante quand on descend. */
 .menu {
     min-width: 0;
     margin-inline: auto;
+    pointer-events: auto;
+    transition: transform var(--survol) var(--ease-out);
 }
 .menu ul {
+    position: relative;
+    z-index: 0;
     display: inline-flex;
     align-items: center;
     gap: 2px;
     padding: 4px;
-    background: var(--papier);
+    background: var(--papier-blanc);
     border: 1px solid oklch(0.245 0.022 58 / 0.14);
     border-radius: 999px;
-    box-shadow: inset 0 1px 2px oklch(0.245 0.022 58 / 0.06);
+    box-shadow:
+        0 1px 2px oklch(0.245 0.022 58 / 0.06),
+        0 6px 16px -8px oklch(0.245 0.022 58 / 0.15);
 }
+/* Ombre portée de la capsule seule au défilement (layer séparée, seule l'opacité varie). */
+.menu ul::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+        0 12px 28px -10px oklch(0.245 0.022 58 / 0.34),
+        0 2px 8px -2px oklch(0.245 0.022 58 / 0.16);
+    opacity: 0;
+    transition: opacity var(--survol) var(--ease-out);
+}
+.entete--defil .menu ul::before { opacity: 1; }
 .menu li { flex: none; }
 .menu a {
     position: relative;
@@ -342,7 +362,7 @@ a {
 }
 @media (hover: hover) and (pointer: fine) {
     .menu a:hover:not([aria-current="page"]) {
-        background-color: var(--papier-blanc);
+        background-color: var(--papier-lait);
         color: var(--bleu-fonce);
     }
 }
@@ -366,10 +386,37 @@ a {
     color: var(--encre-douce);
     font-size: var(--taille-petit);
     font-weight: 700;
+    transition: color var(--duree) var(--ease-out), opacity var(--survol) var(--ease-out), transform var(--survol) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) { .langue:hover { color: var(--bleu); } }
 
-.entete__action { flex: none; }
+.entete__action {
+    flex: none;
+    transition: background-color var(--duree) var(--ease-out), opacity var(--survol) var(--ease-out), transform var(--survol) var(--ease-out);
+}
+
+/* Au défilement vers le bas : le bandeau blanc, le logo, la langue et le bouton s'effacent pour ne laisser que la barre du menu. */
+.entete--defil .logo,
+.entete--defil .langue,
+.entete--defil .entete__action {
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+}
+.entete--defil .logo:focus-visible,
+.entete--defil .langue:focus-visible,
+.entete--defil .entete__action:focus-visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+    .entete--defil .logo,
+    .entete--defil .langue,
+    .entete--defil .entete__action {
+        transform: none;
+    }
+}
 
 /* Sous 1220 px : l'en-tête reste collant en deux étages compacts (logo + langue + bouton en ligne 1 ; rail des 6 pages en ligne 2). */
 @media (max-width: 1219.98px) {
@@ -396,6 +443,8 @@ a {
         grid-column: 1 / -1;
         grid-row: 2;
         margin-inline: 0;
+        padding-block: 4px 14px;
+        margin-block: -4px -14px;
         overflow-x: auto;
         overscroll-behavior-x: contain;
         -webkit-overflow-scrolling: touch;
@@ -403,6 +452,7 @@ a {
         scroll-snap-type: x proximity;
         text-align: center;
     }
+    .entete--defil .menu { transform: translateY(-52px); }
     .menu::-webkit-scrollbar { display: none; }
     .menu ul {
         max-width: none;

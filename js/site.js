@@ -2,14 +2,20 @@
 (function () {
     'use strict';
 
-    // En-tête collant : ombre papier au défilement, et centrage de la touche active dans le rail sur petit écran.
+    // En-tête collant : au défilement, le bandeau s'efface et seule la capsule du menu reste flottante (centrage sur petit écran).
     var entete = document.querySelector('.entete');
     if (entete) {
-        var majOmbre = function () {
-            entete.classList.toggle('entete--defil', window.scrollY > 8);
+        var defile = false;
+        var majDefilement = function () {
+            var y = window.scrollY;
+            var suivant = defile ? y > 16 : y > 48;
+            if (suivant !== defile) {
+                defile = suivant;
+                entete.classList.toggle('entete--defil', defile);
+            }
         };
-        window.addEventListener('scroll', majOmbre, { passive: true });
-        majOmbre();
+        window.addEventListener('scroll', majDefilement, { passive: true });
+        majDefilement();
     }
     var rail = document.querySelector('.menu');
     if (rail) {
