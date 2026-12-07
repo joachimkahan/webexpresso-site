@@ -998,52 +998,89 @@ a.exemple__vue .exemple__grand, a.exemple__vue .exemple__petit { transition: tra
     .tableau tbody th { font-weight: 400; }
 }
 
-/* Fiches des formules (page Formules et prix). */
+/* Fiches des formules (page Formules et prix : fiches de comptoir en camaïeu de bleus + tampon Recommandée). */
 .formules { display: grid; gap: 28px; }
 @media (min-width: 1000px) { .formules { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 24px; } }
 .formule {
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: clamp(24px, 2.6vw, 34px);
+    padding: 0;
+    border: 1.5px solid oklch(0.245 0.022 58 / 0.16);
     border-radius: var(--rayon-grand);
     background: var(--papier-blanc);
     box-shadow: var(--ombre-feuille);
 }
-.formule--choix { outline: 3px solid var(--bleu); outline-offset: -3px; }
-.formule .tampon { position: absolute; top: -14px; right: 22px; background: var(--papier-blanc); }
-.formule__nom { font-family: var(--police-titre); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.15; }
+.formule--choix { border: 2.5px solid var(--bleu); box-shadow: var(--ombre-objet); }
+.formule .tampon { position: absolute; top: -14px; right: 22px; z-index: 2; background: var(--papier-blanc); }
+.formule__tete {
+    padding: clamp(22px, 2.4vw, 28px) clamp(22px, 2.4vw, 30px) 20px;
+    border-radius: calc(var(--rayon-grand) - 1.5px) calc(var(--rayon-grand) - 1.5px) 0 0;
+    background: var(--bleu-clair);
+    color: var(--bleu-nuit);
+    border-bottom: 2px dashed oklch(0.40 0.095 250 / 0.26);
+}
+.formule--choix .formule__tete {
+    border-radius: calc(var(--rayon-grand) - 2.5px) calc(var(--rayon-grand) - 2.5px) 0 0;
+    background: var(--bleu);
+    color: var(--papier-blanc);
+    border-bottom-color: oklch(1 0 0 / 0.28);
+}
+#accompagnement .formule__tete {
+    background: var(--bleu-nuit);
+    color: var(--papier-blanc);
+    border-bottom-color: oklch(1 0 0 / 0.24);
+}
+.formule__nom { font-family: var(--police-titre); font-size: 1.45rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.15; }
 @media (min-width: 1000px) { .formule__nom { min-height: 2.3em; } }   /* les trois prix restent sur la même ligne */
-.formule__pour { margin-top: 8px; color: var(--encre-douce); min-height: 3.2em; }
+.formule__pour { margin-top: 6px; color: oklch(0.32 0.05 252); font-size: 0.94rem; min-height: 3.1em; }
+.formule--choix .formule__pour,
+#accompagnement .formule__pour { color: oklch(0.95 0.015 86 / 0.9); }
 .formule__prix {
-    margin-top: 20px;
-    padding-top: 18px;
-    border-top: 1px solid var(--ligne);
+    margin-top: 14px;
     font-family: var(--police-titre);
-    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+    font-size: clamp(1.9rem, 2.4vw, 2.3rem);
     font-weight: 600;
     letter-spacing: -0.02em;
-    line-height: 1.1;
+    line-height: 1.08;
 }
-.formule__prix small { display: block; margin-top: 2px; font-size: 1.25rem; letter-spacing: -0.01em; }
-.formule__engagement { margin-top: 8px; font-weight: 700; }
-.formule__compris { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--ligne); flex: 1; }
-.formule__compris li { position: relative; padding-left: 30px; }
-.formule__compris li + li { margin-top: 10px; }
+.formule__prix small { display: block; margin-top: 3px; font-family: var(--police-texte); font-size: 1rem; font-weight: 700; letter-spacing: 0; }
+.formule__engagement { margin-top: 6px; font-size: 0.9rem; font-weight: 700; opacity: 0.92; }
+.formule__corps {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 22px clamp(22px, 2.4vw, 30px) clamp(24px, 2.5vw, 30px);
+}
+.formule__compris { flex: 1; font-size: 0.96rem; }
+.formule__compris li { position: relative; padding-left: 34px; }
+.formule__compris li + li { margin-top: 12px; }
 .formule__compris li::before {
     content: "";
     position: absolute;
-    left: 2px;
-    top: 0.42em;
-    width: 15px;
-    height: 8px;
-    border: solid var(--caramel-texte);
-    border-width: 0 0 3px 3px;
+    left: 0;
+    top: 0.18em;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bleu-clair);
+}
+.formule__compris li::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 0.54em;
+    width: 10px;
+    height: 6px;
+    border: solid var(--bleu-fonce);
+    border-width: 0 0 2.5px 2.5px;
     rotate: -45deg;
 }
 .formule__compris li.sans { color: var(--encre-douce); }
-.formule__compris li.sans::before { width: 14px; height: 0; top: 0.75em; border-width: 0 0 2.5px 0; border-color: var(--encre-douce); rotate: 0deg; }
-.formule .bouton { margin-top: 26px; width: 100%; }
+.formule__compris li.sans::before { background: var(--papier); border: 1px solid oklch(0.245 0.022 58 / 0.16); }
+.formule__compris li.sans::after { left: 6px; top: 0.82em; width: 10px; height: 0; border-width: 0 0 2px 0; border-color: var(--encre-douce); rotate: 0deg; }
+.formule .bouton { margin-top: 24px; width: 100%; }
+.formules__note { margin-top: 24px; }
 
 .tickets { display: grid; gap: 34px; justify-items: center; }
 @media (min-width: 900px) { .tickets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; } }

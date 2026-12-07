@@ -24,54 +24,66 @@ classe: page-formules
         <h2 class="invisible">Les trois formules</h2>
         <div class="formules">
             <article class="formule" id="essentiel">
-                <h3 class="formule__nom">Essentiel</h3>
-                <p class="formule__pour">Pour une activité dont les informations changent peu.</p>
-                <p class="formule__prix">200&nbsp;€ <small>une seule fois</small></p>
-                <p class="formule__engagement">Un seul paiement, sans engagement.</p>
-                <ul class="formule__compris">
-                    <li>Votre site vitrine complet, consultable sur téléphone comme sur ordinateur</li>
-                    <li>La mise en ligne, assurée par nos soins</li>
-                    <li>Une garantie d'un an sur les défauts de fabrication</li>
-                    <li class="sans">Pas d'espace pro pour modifier le site&nbsp;: pour changer plus tard un texte ou
-                        une photo, vous nous en faites la demande, 20&nbsp;€ la modification simple</li>
-                </ul>
-                <a class="bouton" href="{{racine}}questionnaire/index.html">Commencer gratuitement</a>
+                <div class="formule__tete">
+                    <h3 class="formule__nom">Essentiel</h3>
+                    <p class="formule__pour">Pour une activité dont les informations changent peu.</p>
+                    <p class="formule__prix">200&nbsp;€ <small>une seule fois</small></p>
+                    <p class="formule__engagement">Un seul paiement, sans engagement.</p>
+                </div>
+                <div class="formule__corps">
+                    <ul class="formule__compris">
+                        <li>Votre site vitrine complet, consultable sur téléphone comme sur ordinateur</li>
+                        <li>La mise en ligne, assurée par nos soins</li>
+                        <li>Une garantie d'un an sur les défauts de fabrication</li>
+                        <li class="sans">Pas d'espace pro pour modifier le site&nbsp;: pour changer plus tard un texte ou
+                            une photo, vous nous en faites la demande, 20&nbsp;€ la modification simple</li>
+                    </ul>
+                    <a class="bouton bouton--clair" href="{{racine}}questionnaire/index.html">Commencer gratuitement</a>
+                </div>
             </article>
 
             <article class="formule formule--choix" id="evolutions">
                 <span class="tampon">Recommandée</span>
-                <h3 class="formule__nom">Autonome</h3>
-                <p class="formule__pour">Pour une activité dont les prix, les horaires ou les photos évoluent.</p>
-                <p class="formule__prix">200&nbsp;€ <small>puis 30&nbsp;€ par mois</small></p>
-                <p class="formule__engagement">Engagement de 3 mois minimum.</p>
-                <ul class="formule__compris">
-                    <li>Votre site complet, mis en ligne par nos soins</li>
-                    <li>L'espace pro&nbsp;: vous modifiez vous-même vos textes, vos prestations et vos images</li>
-                    <li>Chaque mois, 2 modifications que l'espace pro ne permet pas, réalisées par nos soins (moins de
-                        30 minutes de travail chacune)</li>
-                    <li>Tous les 3 mois, 1 ajout plus important, à la demande</li>
-                    <li>Délai indicatif pour vos demandes&nbsp;: 5 à 10&nbsp;jours ouvrés</li>
-                </ul>
-                <a class="bouton" href="{{racine}}questionnaire/index.html">Commencer gratuitement</a>
+                <div class="formule__tete">
+                    <h3 class="formule__nom">Autonome</h3>
+                    <p class="formule__pour">Pour une activité dont les prix, les horaires ou les photos évoluent.</p>
+                    <p class="formule__prix">200&nbsp;€ <small>puis 30&nbsp;€ par mois</small></p>
+                    <p class="formule__engagement">Engagement de 3 mois minimum.</p>
+                </div>
+                <div class="formule__corps">
+                    <ul class="formule__compris">
+                        <li>Votre site complet, mis en ligne par nos soins</li>
+                        <li>L'espace pro&nbsp;: vous modifiez vous-même vos textes, vos prestations et vos images</li>
+                        <li>Chaque mois, 2 modifications que l'espace pro ne permet pas, réalisées par nos soins (moins de
+                            30 minutes de travail chacune)</li>
+                        <li>Tous les 3 mois, 1 ajout plus important, à la demande</li>
+                        <li>Délai indicatif pour vos demandes&nbsp;: 5 à 10&nbsp;jours ouvrés</li>
+                    </ul>
+                    <a class="bouton" href="{{racine}}questionnaire/index.html">Commencer gratuitement</a>
+                </div>
             </article>
 
             <article class="formule" id="accompagnement">
-                <h3 class="formule__nom">Autonome +&nbsp;accompagnement</h3>
-                <p class="formule__pour">Pour une activité qui souhaite aussi un appui pour se faire connaître.</p>
-                <p class="formule__prix">250&nbsp;€ <small>puis 50&nbsp;€ par mois</small></p>
-                <p class="formule__engagement">Engagement de 3 mois minimum.</p>
-                <ul class="formule__compris">
-                    <li>Tout ce que comprend la formule Autonome&nbsp;: votre site mis en ligne, l'espace pro, 2
-                        modifications par mois et 1 ajout plus important tous les 3 mois</li>
-                    <li>Un accompagnement pour vous faire connaître&nbsp;: chaque mois, un point avec votre conseiller
-                    </li>
-                    <li>Chaque mois, 2 publications préparées pour vous</li>
-                    <li>Vos offres et vos actualités mises à jour sur le site</li>
-                </ul>
-                <a class="bouton" href="{{racine}}questionnaire/index.html">Commencer gratuitement</a>
+                <div class="formule__tete">
+                    <h3 class="formule__nom">Autonome +&nbsp;accompagnement</h3>
+                    <p class="formule__pour">Pour une activité qui souhaite aussi un appui pour se faire connaître.</p>
+                    <p class="formule__prix">250&nbsp;€ <small>puis 50&nbsp;€ par mois</small></p>
+                    <p class="formule__engagement">Engagement de 3 mois minimum.</p>
+                </div>
+                <div class="formule__corps">
+                    <ul class="formule__compris">
+                        <li>Tout ce que comprend la formule Autonome&nbsp;: votre site mis en ligne, l'espace pro, 2
+                            modifications par mois et 1 ajout plus important tous les 3 mois</li>
+                        <li>Un accompagnement pour vous faire connaître&nbsp;: chaque mois, un point avec votre conseiller
+                        </li>
+                        <li>Chaque mois, 2 publications préparées pour vous</li>
+                        <li>Vos offres et vos actualités mises à jour sur le site</li>
+                    </ul>
+                    <a class="bouton bouton--clair" href="{{racine}}questionnaire/index.html">Commencer gratuitement</a>
+                </div>
             </article>
         </div>
-        <p class="doux">Vous préférez l'espace pro dès le départ, sans abonnement&nbsp;? Possible, sur demande&nbsp;:
+        <p class="doux formules__note">Vous préférez l'espace pro dès le départ, sans abonnement&nbsp;? Possible, sur demande&nbsp;:
             500&nbsp;€.</p>
     </div>
 </section>
