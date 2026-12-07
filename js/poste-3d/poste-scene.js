@@ -28,7 +28,8 @@ const ELEVATION = 0.30;          // la caméra regarde le bureau d'un peu au-des
 const ANGLE_MAX = 0.62;          // le glisser ne retourne jamais l'ordinateur
 const ELEV_MAX = 0.14;
 const DISTANCE = 5.75;          // rapproché : écran et clavier prennent plus de place (6.65 avant)
-const VISEE = new THREE.Vector3(-0.05, 0.81, 0.06);   // visée un peu plus haute : le poste descend, la légende au-dessus reste libre
+const VISEE = new THREE.Vector3(0.04, 0.81, 0.06);    // visée un peu plus haute : le poste descend, la légende au-dessus reste libre
+const VISEE_X_GRAND = -0.15;     // dès 1000 px, le poste est décalé à droite en permanence (au centre sur tablette et téléphone)
 const ECRAN_L = 1024, ECRAN_H = 640;
 
 const lisse = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -818,6 +819,7 @@ export function demarrer(poste, options) {
     function ajuster() {
         const l = capture ? 1600 : zone.clientWidth, h = capture ? 1400 : zone.clientHeight;
         if (!l || !h) return;
+        VISEE.x = window.matchMedia('(min-width: 1000px)').matches ? VISEE_X_GRAND : 0.04;
         renderer.setSize(l, h, false);
         camera.aspect = l / h;
         camera.updateProjectionMatrix();
