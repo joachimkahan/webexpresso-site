@@ -2,18 +2,30 @@
 (function () {
     'use strict';
 
-    // Menu du téléphone : il se referme à la touche Échap et quand on touche en dehors.
-    var menu = document.querySelector('.menu-mobile');
-    if (menu) {
-        document.addEventListener('keydown', function (evenement) {
-            if (evenement.key === 'Escape' && menu.open) {
-                menu.open = false;
-                menu.querySelector('summary').focus();
-            }
-        });
-        document.addEventListener('click', function (evenement) {
-            if (menu.open && !menu.contains(evenement.target)) menu.open = false;
-        });
+    // En-tête collant : ombre papier au défilement, et centrage de la touche active dans le rail sur petit écran.
+    var entete = document.querySelector('.entete');
+    if (entete) {
+        var majOmbre = function () {
+            entete.classList.toggle('entete--defil', window.scrollY > 8);
+        };
+        window.addEventListener('scroll', majOmbre, { passive: true });
+        majOmbre();
+    }
+    var rail = document.querySelector('.menu');
+    if (rail) {
+        var majMasqueRail = function () {
+            var deborde = rail.scrollWidth > rail.clientWidth + 4;
+            var bout = !deborde || (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4);
+            rail.classList.toggle('menu--deborde', deborde);
+            rail.classList.toggle('menu--fin', bout);
+        };
+        var active = rail.querySelector('a[aria-current="page"]');
+        if (active && rail.scrollWidth > rail.clientWidth + 4) {
+            rail.scrollLeft = Math.max(0, active.offsetLeft - (rail.clientWidth - active.offsetWidth) / 2);
+        }
+        rail.addEventListener('scroll', majMasqueRail, { passive: true });
+        window.addEventListener('resize', majMasqueRail, { passive: true });
+        majMasqueRail();
     }
 
     // iPhone : un écouteur de toucher (passif) suffit à faire jouer l'enfoncement des boutons (:active).

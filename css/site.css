@@ -270,110 +270,162 @@ a {
 }
 @media (hover: hover) { .lien-suite:hover { text-decoration-color: currentColor; } }
 
-/* ───────────── 5. En-tête et menu ───────────── */
+/* ───────────── 5. En-tête et menu (bandeau papier blanc, rail crème et page active bleu enseigne) ───────────── */
 .entete {
-    position: relative;
-    z-index: 20;
-    background: var(--papier);
-    border-bottom: 1px solid var(--ligne);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: oklch(0.992 0.008 88 / 0.94);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid oklch(0.245 0.022 58 / 0.10);
 }
+/* L'ombre de défilement est une couche à part dont seule l'opacité change (pas d'ombre animée directement). */
+.entete::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow: 0 12px 28px -14px oklch(0.245 0.022 58 / 0.24);
+    opacity: 0;
+    transition: opacity var(--survol) var(--ease-out);
+}
+.entete--defil::after { opacity: 1; }
+
 .entete__dans {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
     min-height: 76px;
+    padding-block: 8px;
 }
 .logo {
     display: inline-flex;
     align-items: center;
-    min-height: 48px;
-    margin-right: auto;
+    flex: none;
+    min-height: 44px;
 }
-.logo img { width: clamp(150px, 15vw, 186px); }
+.logo img { width: clamp(134px, 11vw, 156px); }
 
-.menu ul { display: flex; gap: clamp(14px, 2vw, 30px); }
+/* Rail beige crème dans le bandeau papier blanc : regroupe les six pages avec page active bleu enseigne. */
+.menu {
+    min-width: 0;
+    margin-inline: auto;
+}
+.menu ul {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    background: var(--papier);
+    border: 1px solid oklch(0.245 0.022 58 / 0.14);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 2px oklch(0.245 0.022 58 / 0.06);
+}
+.menu li { flex: none; }
 .menu a {
     position: relative;
     display: inline-flex;
     align-items: center;
-    min-height: 48px;
-    color: var(--encre);
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 999px;
+    color: oklch(0.36 0.026 58);
     font-weight: 700;
-    font-size: 1.0625rem;
+    font-size: var(--taille-petit);
+    line-height: 1.15;
     text-decoration: none;
-    transition: color var(--duree) var(--ease-out);
+    white-space: nowrap;
+    transition: background-color var(--duree) var(--ease-out), color var(--duree) var(--ease-out);
 }
-/* Le soulignement caramel se trace de gauche à droite. */
-.menu a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 9px;
-    height: 3px;
-    background: var(--caramel);
-    scale: 0 1;
-    transform-origin: left;
-    transition: scale var(--survol) var(--ease-out);
+@media (hover: hover) and (pointer: fine) {
+    .menu a:hover:not([aria-current="page"]) {
+        background-color: var(--papier-blanc);
+        color: var(--bleu-fonce);
+    }
 }
-@media (hover: hover) and (pointer: fine) { .menu a:hover { color: var(--encre); } .menu a:hover::after { scale: 1 1; } }
-.menu a:focus-visible::after, .menu a[aria-current="page"]::after { scale: 1 1; }
+.menu a:active:not([aria-current="page"]) { translate: 0 1px; }
+/* Page ouverte : pastille bleu enseigne, texte papier blanc. */
+.menu a[aria-current="page"] {
+    background: var(--bleu);
+    color: var(--papier-blanc);
+    box-shadow:
+        0 2px 8px -2px oklch(0.29 0.075 252 / 0.40),
+        inset 0 1px 0 oklch(1 0 0 / 0.16);
+}
 
 /* Lien vers l'autre langue : discret, à côté du bouton. */
 .langue {
     display: inline-flex;
     align-items: center;
-    min-height: 48px;
+    flex: none;
+    min-height: 44px;
     padding-inline: 4px;
     color: var(--encre-douce);
     font-size: var(--taille-petit);
     font-weight: 700;
 }
-.langue:hover { color: var(--bleu); }
+@media (hover: hover) and (pointer: fine) { .langue:hover { color: var(--bleu); } }
 
-.menu-mobile { display: none; }
-.menu-mobile summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 0 16px;
-    border: 2px solid var(--encre);
-    border-radius: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-    transition: background-color var(--duree) var(--ease-out), color var(--duree) var(--ease-out);
-}
-.menu-mobile summary::-webkit-details-marker { display: none; }
-.menu-mobile[open] summary { background: var(--encre); color: var(--papier); }
-.menu-mobile__panneau {
-    position: absolute;
-    inset-inline: 0;
-    top: 100%;
-    padding: 8px var(--gouttiere) 28px;
-    background: var(--papier);
-    border-bottom: 1px solid var(--ligne-forte);
-    box-shadow: 0 24px 40px -24px oklch(0.245 0.022 58 / 0.35);
-}
-.menu-mobile__panneau li { border-bottom: 1px solid var(--ligne); }
-.menu-mobile__panneau li a {
-    display: flex;
-    align-items: center;
-    min-height: 58px;
-    color: var(--encre);
-    font-size: 1.1875rem;
-    font-weight: 700;
-    text-decoration: none;
-}
-.menu-mobile__panneau li a[aria-current="page"] { color: var(--bleu); }
-.menu-mobile__panneau .bouton { width: 100%; margin-top: 22px; }
+.entete__action { flex: none; }
 
-@media (max-width: 1099px) {
-    .menu, .entete__action, .langue { display: none; }
-    .menu-mobile { display: block; }
-    .entete__dans { min-height: 68px; }
+/* Sous 1220 px : l'en-tête reste collant en deux étages compacts (logo + langue + bouton en ligne 1 ; rail des 6 pages en ligne 2). */
+@media (max-width: 1219.98px) {
+    html { scroll-padding-top: 132px; }
+    .entete__dans {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        row-gap: 8px;
+        column-gap: 12px;
+        min-height: 0;
+        padding-block: 8px 10px;
+    }
+    .logo { grid-column: 1; grid-row: 1; }
+    .langue { grid-column: 2; grid-row: 1; }
+    .entete__action {
+        grid-column: 3;
+        grid-row: 1;
+        min-height: 44px;
+        padding-inline: 1em;
+        font-size: var(--taille-petit);
+    }
+    .menu {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-inline: 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+        text-align: center;
+    }
+    .menu::-webkit-scrollbar { display: none; }
+    .menu ul {
+        max-width: none;
+        text-align: left;
+    }
+    .menu li { scroll-snap-align: center; }
+    .menu a { min-height: 44px; padding: 0 11px; }
+    .menu--deborde {
+        text-align: left;
+        margin-inline: calc(-1 * var(--gouttiere));
+        padding-inline: var(--gouttiere);
+        -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+    }
+    .menu--deborde.menu--fin {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+@media (max-width: 767.98px) {
+    .entete__dans { column-gap: 8px; padding-block: 6px 8px; }
+    .logo img { width: 130px; }
+    .entete__action { padding-inline: 0.85em; }
 }
 
 /* ───────────── 6. Haut de page de l'accueil ───────────── */
@@ -1043,10 +1095,6 @@ a.exemple__vue .exemple__grand, a.exemple__vue .exemple__petit { transition: tra
     /* Une question qui s'ouvre : la réponse se déplie (elle se referme d'un coup ; on n'anime pas la hauteur). */
     .question[open] .question__reponse { animation: deplier 220ms var(--ease-out); }
     @keyframes deplier { from { opacity: 0; translate: 0 -6px; } }
-
-    /* Le menu du téléphone se déroule comme un store. */
-    .menu-mobile[open] .menu-mobile__panneau { animation: derouler 200ms var(--ease-out); }
-    @keyframes derouler { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -40px 0); } }
 }
 
 /* Mouvement lié au défilement, en CSS seul : sans prise en charge, ou en mouvement réduit, rien n'est ajouté et la page reste telle quelle. */
