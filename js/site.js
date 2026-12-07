@@ -146,8 +146,41 @@
         }
     }
 
-    // Le bouton n'apparaît que s'il y a quelque chose à arrêter (la vapeur de la tasse en 3D compte).
-    if (bouton && !reduit && (dessins.length || gestes.length || scenes3d.length)) {
+    // Poste de démonstration en 3D (haut de l'accueil) : une fois la page chargée et au repos, son fichier est téléchargé
+    // d'avance, puis lancé dès que le poste est à moins de 1200 px de l'écran (tout de suite s'il est en haut).
+    // Le module vérifie lui-même WebGL ; sans ce script, sans module, sans WebGL ou sur un appareil modeste, l'image de secours reste.
+    var postes = document.querySelectorAll('[data-poste-ordinateur]');
+    var capturePoste = /[?&]poste-capture\b/.test(location.search);   // mode d'atelier : produit l'image de secours
+    if (postes.length && scriptSite && 'IntersectionObserver' in window && (capturePoste || !modeste)) {
+        var adressePoste = scriptSite.src.replace(/site\.js(\?.*)?$/, 'poste-3d/poste.min.js$1');
+        var lancerPoste = function () {
+            var module = document.createElement('script');
+            module.type = 'module';
+            module.src = adressePoste;
+            document.head.appendChild(module);
+        };
+        var preparerPoste = function () {
+            var avance = document.createElement('link');
+            avance.rel = 'modulepreload';
+            avance.href = adressePoste;
+            document.head.appendChild(avance);
+            var observateurPoste = new IntersectionObserver(function (entrees) {
+                if (!entrees.some(function (entree) { return entree.isIntersecting; })) return;
+                observateurPoste.disconnect();
+                lancerPoste();
+            }, { rootMargin: '1200px 0px' });
+            observateurPoste.observe(postes[0]);
+        };
+        var posteAuRepos = function () {
+            if (window.requestIdleCallback) window.requestIdleCallback(preparerPoste, { timeout: 900 });
+            else window.setTimeout(preparerPoste, 120);
+        };
+        if (document.readyState === 'complete') posteAuRepos();
+        else window.addEventListener('load', posteAuRepos);
+    }
+
+    // Le bouton n'apparaît que s'il y a quelque chose à arrêter (la vapeur de la tasse en 3D et le défilement du poste comptent).
+    if (bouton && !reduit && (dessins.length || gestes.length || scenes3d.length || postes.length)) {
         bouton.hidden = false;
         bouton.addEventListener('click', function () {
             var arretees = !document.documentElement.classList.contains('ambiance-coupee');

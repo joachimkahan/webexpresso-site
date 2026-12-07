@@ -40,9 +40,9 @@
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="preload" href="../fonts/andika-normal-400-latin-2a5ba053.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/besley-normal-400-900-latin-ed397097.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../css/fonts.css?v=dad2a41c">
-    <link rel="stylesheet" href="../css/site.css?v=dad2a41c">
-    <link rel="stylesheet" href="../css/ajouts.css?v=dad2a41c">
+    <link rel="stylesheet" href="../css/fonts.css?v=f9278916">
+    <link rel="stylesheet" href="../css/site.css?v=f9278916">
+    <link rel="stylesheet" href="../css/ajouts.css?v=f9278916">
 </head>
 
 <body class="page-accueil">
@@ -71,46 +71,36 @@
     </header>
 
     <main id="contenu">
-<section class="accueil-haut">
-    <div class="cadre accueil-haut__grille">
-        <div>
-            <h1>See your website before you pay for it.</h1>
-            <p class="accroche">Self-employed, freelancer, tradesperson or small business: you answer a few questions about your business. In under a week, we show you your website, for free. If you like it, it is yours from €200.</p>
-            <div class="actions">
+<section class="poste" aria-labelledby="poste-titre">
+    <div class="poste-grille">
+        <div class="poste-texte">
+            <h1 id="poste-titre" class="poste-titre"><span class="poste-ligne">See your website</span> <em class="poste-avant">before</em> <span class="poste-ligne">you pay for it.</span></h1>
+            <p class="poste-accroche">Self-employed, freelancer, tradesperson or small business: you answer a few questions about your business. In under a week, we show you your website, for free. If you like it, it is yours from €200.</p>
+            <div class="actions poste-actions">
                 <a class="bouton" href="../questionnaire/en/index.html">Get started for free</a>
                 <a class="bouton bouton--clair" href="formules.html">See the plans and prices</a>
             </div>
-            <ul class="assurances">
-                <li><svg class="picto picto--coche" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 12.800 9.700 18 19.500 6.500"/></svg>Free explainer video</li>
-                <li><svg class="picto picto--coche" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 12.800 9.700 18 19.500 6.500"/></svg>From €200</li>
-                <li><svg class="picto picto--coche" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 12.800 9.700 18 19.500 6.500"/></svg>The site stays yours</li>
-            </ul>
+            <p class="poste-assurances"><span>Free explainer video</span><span>From €200</span><span>The site stays yours</span></p>
         </div>
 
-        <div>
-            <div class="scene">
-                <div class="scene__fond"></div>
-                <img class="scene__ecran" src="../assets/exemples/relieur-ordinateur.webp" width="1200" height="750" alt="Website of a bookbinding workshop, seen on a computer: a pile of old books and the title “A book comes apart one signature at a time”." fetchpriority="high">
-                <div class="telephone">
-                    <img src="../assets/exemples/torrefacteur-telephone.webp" width="390" height="823" alt="Website of a coffee roastery, seen on a phone: roasted coffee beans and the title “We roast at the back of the shop”.">
-</div>
-                <div class="ticket-pose">
-                    <aside class="ticket" aria-label="What you pay">
-                        <p class="ticket__tete">WebExpresso</p>
-                        <p class="ticket__sous">What you pay</p>
-                        <dl class="ticket__lignes">
-                            <div><dt>Questionnaire</dt><span class="points"></span><dd>€0</dd></div>
-                            <div><dt>Website video</dt><span class="points"></span><dd>€0</dd></div>
-                        </dl>
-                        <p class="ticket__inter">If you like the site</p>
-                        <dl class="ticket__lignes">
-                            <div><dt>Your website</dt><span class="points"></span><dd>from €200</dd></div>
-                        </dl>
-                        <p class="ticket__pied">The site stays yours.</p>
-                    </aside>
-                </div>
+        <div class="poste-ordinateur" data-poste-ordinateur role="group" aria-label="Demonstration computer: examples of home page openings that WebExpresso can make" aria-describedby="poste-aide">
+            <div class="poste-scene" data-poste-scene>
+                <img class="poste-secours" src="../assets/poste/secours.webp" width="1600" height="1400" alt="A cream-coloured computer seen from the front, with its keyboard in front of it. On screen, the “Big Name” top of a demonstration cabinetmaker’s home page: the name in very large letters on a terracotta background." fetchpriority="high">
             </div>
-            <p class="scene__legende">On screen: two demonstration websites (bookbinding and coffee roasting).</p>
+            <div class="poste-notes">
+                <p class="poste-etiquette" aria-live="polite" aria-atomic="true"><span class="poste-nom" data-poste-nom>The Big Name, for a cabinetmaker</span> <span class="poste-teinte" data-poste-teinte>original colours</span></p>
+                <p class="poste-legende">Demonstration examples</p>
+            </div>
+            <p class="invisible" id="poste-aide">Left and right arrows: previous or next example. Up and down arrows: move the view. Plus and minus: zoom in or out. T key: change the colours.</p>
+            <div class="poste-commandes" data-poste-commandes hidden>
+                <button type="button" data-poste-action="precedent">Previous example</button>
+                <button type="button" data-poste-action="suivant">Next example</button>
+                <button type="button" data-poste-action="plus">Zoom in</button>
+                <button type="button" data-poste-action="moins">Zoom out</button>
+                <button type="button" data-poste-action="haut">Move the view up</button>
+                <button type="button" data-poste-action="bas">Move the view down</button>
+                <button type="button" data-poste-action="teinte">Change the colours</button>
+            </div>
         </div>
     </div>
 </section>
@@ -397,7 +387,7 @@
         </div>
     </footer>
 
-    <script src="../js/site.js?v=dad2a41c" defer></script>
+    <script src="../js/site.js?v=f9278916" defer></script>
 </body>
 
 </html>

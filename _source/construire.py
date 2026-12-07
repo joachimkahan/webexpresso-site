@@ -32,6 +32,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 from compacter_tasse import SORTIE as TASSE, a_jour as tasse_a_jour
+from compacter_poste import SORTIE as POSTE, a_jour as poste_a_jour
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -146,7 +147,9 @@ def construire() -> dict[str, str]:
     """Rend les pages à publier : chemin depuis la racine du site (`formules.html`, `en/formules.html`) et contenu."""
     if not tasse_a_jour():
         raise SystemExit("ERREUR : tasse 3D modifiée : lancer d'abord py -3 -B _source/compacter_tasse.py")
-    version = empreinte(TASSE, SITE / "css" / "site.css", SITE / "css" / "fonts.css", SITE / "js" / "site.js", *sorted(SOURCE.glob("ajouts-*.css")))
+    if not poste_a_jour():
+        raise SystemExit("ERREUR : poste 3D modifié : lancer d'abord py -3 -B _source/compacter_poste.py")
+    version = empreinte(TASSE, POSTE, SITE / "css" / "site.css", SITE / "css" / "fonts.css", SITE / "js" / "site.js", *sorted(SOURCE.glob("ajouts-*.css")))
     noms = {langue: {f.name for f in (SOURCE / dossier).glob("*.html")} for langue, dossier, *_ in LANGUES}
     lien_ajouts = LIEN_AJOUTS if any(SOURCE.glob("ajouts-*.css")) else ""
     pages, plan = {}, []

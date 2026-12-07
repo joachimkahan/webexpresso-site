@@ -41,9 +41,9 @@
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="preload" href="fonts/andika-normal-400-latin-2a5ba053.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/besley-normal-400-900-latin-ed397097.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/fonts.css?v=dad2a41c">
-    <link rel="stylesheet" href="css/site.css?v=dad2a41c">
-    <link rel="stylesheet" href="css/ajouts.css?v=dad2a41c">
+    <link rel="stylesheet" href="css/fonts.css?v=f9278916">
+    <link rel="stylesheet" href="css/site.css?v=f9278916">
+    <link rel="stylesheet" href="css/ajouts.css?v=f9278916">
 </head>
 
 <body class="page-accueil">
@@ -72,46 +72,36 @@
     </header>
 
     <main id="contenu">
-<section class="accueil-haut">
-    <div class="cadre accueil-haut__grille">
-        <div>
-            <h1>Voyez votre site avant de le payer.</h1>
-            <p class="accroche">Auto-entrepreneur, freelance, artisan ou petite entreprise, vous répondez à quelques questions sur votre activité. En moins d'une semaine, WebExpresso vous montre votre site internet, gratuitement. Si le site vous plaît, il est à vous dès 200&nbsp;€.</p>
-            <div class="actions">
+<section class="poste" aria-labelledby="poste-titre">
+    <div class="poste-grille">
+        <div class="poste-texte">
+            <h1 id="poste-titre" class="poste-titre"><span class="poste-ligne">Voyez votre site</span> <em class="poste-avant">avant</em> <span class="poste-ligne">de le payer.</span></h1>
+            <p class="poste-accroche">Auto-entrepreneur, freelance, artisan ou petite entreprise, vous répondez à quelques questions sur votre activité. En moins d'une semaine, WebExpresso vous montre votre site internet, gratuitement. Si le site vous plaît, il est à vous dès 200&nbsp;€.</p>
+            <div class="actions poste-actions">
                 <a class="bouton" href="questionnaire/index.html">Commencer gratuitement</a>
                 <a class="bouton bouton--clair" href="formules.html">Voir les formules et les prix</a>
             </div>
-            <ul class="assurances">
-                <li><svg class="picto picto--coche" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 12.800 9.700 18 19.500 6.500"/></svg>Vidéo explicative gratuite</li>
-                <li><svg class="picto picto--coche" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 12.800 9.700 18 19.500 6.500"/></svg>Dès 200&nbsp;€</li>
-                <li><svg class="picto picto--coche" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 12.800 9.700 18 19.500 6.500"/></svg>Le site reste à vous</li>
-            </ul>
+            <p class="poste-assurances"><span>Vidéo explicative gratuite</span><span>Dès 200&nbsp;€</span><span>Le site reste à vous</span></p>
         </div>
 
-        <div>
-            <div class="scene">
-                <div class="scene__fond"></div>
-                <img class="scene__ecran" src="assets/exemples/relieur-ordinateur.webp" width="1200" height="750" alt="Site d'un atelier de reliure, vu sur un ordinateur&nbsp;: une pile de livres anciens et le titre « Un livre se démonte cahier par cahier »." fetchpriority="high">
-                <div class="telephone">
-                    <img src="assets/exemples/torrefacteur-telephone.webp" width="390" height="823" alt="Site d'une brûlerie de café, vu sur un téléphone&nbsp;: des grains de café torréfiés et le titre « On torréfie au fond de la boutique ».">
-                </div>
-                <div class="ticket-pose">
-                    <aside class="ticket" aria-label="Ce que vous payez">
-                        <p class="ticket__tete">WebExpresso</p>
-                        <p class="ticket__sous">Ce que vous payez</p>
-                        <dl class="ticket__lignes">
-                            <div><dt>Questionnaire</dt><span class="points"></span><dd>0&nbsp;€</dd></div>
-                            <div><dt>Vidéo de votre site</dt><span class="points"></span><dd>0&nbsp;€</dd></div>
-                        </dl>
-                        <p class="ticket__inter">Si le site vous plaît</p>
-                        <dl class="ticket__lignes">
-                            <div><dt>Votre site</dt><span class="points"></span><dd>dès 200&nbsp;€</dd></div>
-                        </dl>
-                        <p class="ticket__pied">Le site reste à vous.</p>
-                    </aside>
-                </div>
+        <div class="poste-ordinateur" data-poste-ordinateur role="group" aria-label="Ordinateur de démonstration : des hauts de page que WebExpresso sait faire" aria-describedby="poste-aide">
+            <div class="poste-scene" data-poste-scene>
+                <img class="poste-secours" src="assets/poste/secours.webp" width="1600" height="1400" alt="Un ordinateur crème vu de face, avec son clavier devant lui. À l'écran, le haut de page « Le Grand Nom » d'un ébéniste de démonstration : son nom en très grandes lettres sur un fond terre cuite." fetchpriority="high">
             </div>
-            <p class="scene__legende">À l'écran&nbsp;: deux sites de démonstration (reliure et torréfaction de café).</p>
+            <div class="poste-notes">
+                <p class="poste-etiquette" aria-live="polite" aria-atomic="true"><span class="poste-nom" data-poste-nom>Le Grand Nom, pour un ébéniste</span> <span class="poste-teinte" data-poste-teinte>teinte d’origine</span></p>
+                <p class="poste-legende">Exemples de démonstration</p>
+            </div>
+            <p class="invisible" id="poste-aide">Flèches gauche et droite : exemple précédent ou suivant. Flèches haut et bas : déplacer la vue. Plus et moins : rapprocher ou éloigner. Touche T : changer la teinte.</p>
+            <div class="poste-commandes" data-poste-commandes hidden>
+                <button type="button" data-poste-action="precedent">Exemple précédent</button>
+                <button type="button" data-poste-action="suivant">Exemple suivant</button>
+                <button type="button" data-poste-action="plus">Rapprocher</button>
+                <button type="button" data-poste-action="moins">Éloigner</button>
+                <button type="button" data-poste-action="haut">Vue vers le haut</button>
+                <button type="button" data-poste-action="bas">Vue vers le bas</button>
+                <button type="button" data-poste-action="teinte">Changer la teinte</button>
+            </div>
         </div>
     </div>
 </section>
@@ -398,7 +388,7 @@
         </div>
     </footer>
 
-    <script src="js/site.js?v=dad2a41c" defer></script>
+    <script src="js/site.js?v=f9278916" defer></script>
 </body>
 
 </html>

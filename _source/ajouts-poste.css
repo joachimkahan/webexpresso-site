@@ -1,0 +1,241 @@
+/* Haut de l'accueil : « le poste de démonstration » (FR et EN). Styles préfixés poste-.
+   Un ordinateur crème en 3D posé sur le comptoir ; ses touches font défiler, rapprocher et reteinter
+   des hauts de page de démonstration. La 3D (js/poste-3d/, compactée dans poste.min.js) remplace l'image de secours
+   (assets/poste/secours.webp) au même cadrage. */
+
+.poste {
+    --poste-debord: clamp(0px, 6vw, 120px);
+    --poste-comptoir: 61%;                                   /* hauteur du bord arrière du comptoir dans la scène */
+    /* les trois teintes des hauts de page montrés (signe gravé sur la touche « teinte ») */
+    --poste-terre: oklch(0.52 0.15 42);
+    --poste-cobalt: oklch(0.45 0.15 262);
+    --poste-foret: oklch(0.78 0.12 140);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-block: clamp(18px, 3vw, 40px) clamp(40px, 5vw, 72px);
+}
+
+.poste-grille {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    max-width: calc(var(--largeur) + 2 * var(--gouttiere));
+    margin-inline: auto;
+    padding-inline: var(--gouttiere);
+}
+
+/* ── Le texte ── */
+.poste-titre {
+    font-family: var(--police-titre);
+    font-size: clamp(2.6rem, 1.35rem + 5.1vw, 5.25rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    max-width: 9.6em;
+}
+.poste-avant {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--caramel-texte);
+    letter-spacing: -0.02em;
+}
+.poste-accroche {
+    margin-top: clamp(16px, 2.2vw, 26px);
+    max-width: 31em;
+    font-size: var(--taille-accroche);
+    line-height: 1.5;
+}
+.poste-actions { margin-top: clamp(22px, 2.8vw, 34px); }
+
+.poste-assurances {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 0;
+    margin-top: clamp(20px, 2.6vw, 30px);
+    color: var(--encre-douce);
+    font-size: var(--taille-petit);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+.poste-assurances span { display: inline-flex; align-items: center; }
+.poste-assurances span + span::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin-inline: 14px;
+    border-radius: 50%;
+    background: var(--caramel);
+}
+
+/* ── Le poste ── */
+.poste-ordinateur {
+    position: relative;
+    margin-inline: calc(-1 * var(--gouttiere));
+    outline-offset: -3px;
+}
+.poste-ordinateur:focus-visible { outline: 3px solid var(--bleu); border-radius: var(--rayon); }
+
+.poste-scene {
+    position: relative;
+    aspect-ratio: 8 / 7;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+/* Le comptoir : une surface café au lait sous l'ordinateur, au bord arrière horizontal.
+   Sur téléphone et tablette il court d'un bord à l'autre ; sur grand écran il entre par la droite
+   et s'efface avant le texte. */
+.poste-scene::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: var(--poste-comptoir);
+    left: -100vw;
+    right: -100vw;
+    height: 200vh;
+    background:
+        linear-gradient(to bottom, oklch(0.245 0.022 58 / 0.07), oklch(0.245 0.022 58 / 0) 26px),
+        var(--papier-lait);
+    border-top: 1px solid var(--ligne-forte);
+    box-shadow: inset 0 1px 0 oklch(0.992 0.008 88 / 0.7);
+    pointer-events: none;
+}
+
+.poste-secours,
+.poste-scene canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.poste-scene canvas { display: block; opacity: 0; touch-action: pan-y; }
+.poste-est-3d .poste-scene canvas { opacity: 1; }
+.poste-est-3d .poste-secours { opacity: 0; }
+.poste-est-3d .poste-scene { cursor: grab; }
+.poste-est-3d .poste-scene.poste-saisie { cursor: grabbing; }
+.poste-est-3d .poste-scene.poste-sur-touche { cursor: pointer; }
+
+/* La ligne qui suit l'exemple affiché, écrite à la main au-dessus de l'écran */
+.poste-notes {
+    position: absolute;
+    right: calc(var(--poste-debord) + 2%);
+    top: 0;
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    text-align: right;
+    pointer-events: none;
+}
+.poste-etiquette { display: grid; justify-items: end; }
+.poste-nom {
+    font-family: var(--police-main);
+    font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.4375rem);
+    line-height: 1.2;
+    color: var(--caramel-texte);
+    transform: rotate(-2deg);
+    transform-origin: right center;
+}
+.poste-teinte,
+.poste-legende {
+    font-size: var(--taille-petit);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    color: var(--encre-douce);
+}
+.poste-teinte { margin-top: 2px; }
+.poste-legende::before { content: "— "; }
+
+/* Les commandes pour le clavier et les lecteurs d'écran : invisibles, elles se montrent dès qu'on y arrive au clavier */
+.poste-commandes {
+    position: absolute;
+    left: 50%;
+    bottom: 8%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: min(100% - 32px, 560px);
+    translate: -50% 0;
+    clip-path: inset(50%);
+    opacity: 0;
+}
+.poste-commandes:focus-within { clip-path: none; opacity: 1; }
+.poste-commandes button {
+    min-height: 44px;
+    padding: 0.35em 0.9em;
+    border: 2px solid var(--encre);
+    border-radius: 10px;
+    background: var(--papier-blanc);
+    color: var(--encre);
+    font: 700 var(--taille-petit) / 1.2 var(--police-texte);
+    cursor: pointer;
+}
+
+/* ── Téléphone et tablette : le titre, puis l'ordinateur juste dessous ── */
+@media (max-width: 999.98px) {
+    .poste-texte { display: contents; }
+    .poste-grille { grid-template-columns: minmax(0, 1fr); }
+    .poste-titre { order: 1; }
+    .poste-accroche { order: 2; }
+    .poste-actions { order: 3; }
+    .poste-ordinateur { order: 4; margin-top: -2px; }
+    .poste-assurances { order: 5; margin-top: 0; justify-content: center; }
+    .poste-notes {
+        position: static;
+        justify-items: start;
+        margin-top: -4px;
+        padding-inline: var(--gouttiere);
+        text-align: left;
+    }
+    .poste-etiquette { justify-items: start; }
+    .poste-nom { transform-origin: left center; }
+}
+@media (min-width: 640px) and (max-width: 999.98px) {
+    .poste-ordinateur { width: min(100% + 2 * var(--gouttiere), 720px); margin-inline: auto; }
+    .poste-titre { max-width: 11em; }
+}
+@media (max-width: 639.98px) {
+    .poste-actions .bouton { flex: 1 1 100%; }
+    .poste-accroche { font-size: 1.0625rem; }
+    .poste-ordinateur { margin-top: 6px; }
+    .poste-assurances { gap: 4px 18px; }
+    .poste-assurances span::before,
+    .poste-assurances span + span::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        margin: 0 8px 0 0;
+        border-radius: 50%;
+        background: var(--caramel);
+    }
+}
+
+/* ── Grand écran : le texte à gauche, l'ordinateur grand, qui déborde à droite ── */
+@media (min-width: 1000px) {
+    .poste-grille {
+        grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+        align-items: center;
+        min-height: min(calc(100svh - 76px - 58px), 780px);
+        gap: 0;
+    }
+    .poste-texte { position: relative; z-index: 1; padding-block: 12px; }
+    .poste-ordinateur {
+        margin-inline: calc(-1 * var(--poste-debord)) calc(-1 * var(--poste-debord));
+    }
+    /* tout le poste, clavier compris, tient dans la fenêtre : la scène ne dépasse jamais sa hauteur
+       (la caméra garde son angle vertical, l'ordinateur rapetisse sans être rogné) */
+    .poste-scene { max-height: calc(100svh - 76px - 64px); }
+    .poste-secours { object-fit: contain; }
+    .poste-scene::before {
+        left: 12%;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 20%);
+        mask-image: linear-gradient(to right, transparent, #000 20%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .poste-nom { transform: rotate(-2.5deg); }
+}
