@@ -742,7 +742,8 @@ export function demarrer(poste, options) {
     }
     function agir(action) {
         if (fini) return;
-        arreterAuto();   // le visiteur a pris la main : plus rien d'automatique
+        if (FLECHES.has(action)) arreterAuto();   // il se déplace lui-même avec les flèches : plus rien d'automatique
+        else planifier();                         // autre geste : le défilement reprend, 4 s plus tard
         enfoncer(action);
         if (action === 'suivant' || action === 'ecran') changerExemple(1);
         else if (action === 'precedent') changerExemple(-1);
@@ -790,7 +791,6 @@ export function demarrer(poste, options) {
     function poser(e) {
         if (e.button !== 0 || etat.saisie) return;
         invitee = true;
-        arreterAuto();
         const action = viser(e);
         if (!action) return;
         if (tenu) {
@@ -843,8 +843,10 @@ export function demarrer(poste, options) {
         clearTimeout(appuiLong);
         zone.classList.remove('poste-saisie');
         etat.cibleLacet = etat.cibleTang = 0;
-        // un clic bref change d'exemple ; un appui maintenu ne fait que tenir l'écran
-        if (e.type === 'pointerup' && s.ecran && !s.bouge && performance.now() - s.t0 < 450) agir('ecran');
+        // un clic bref change d'exemple ; un appui maintenu tient l'écran et arrête le défilement automatique
+        const bref = !s.bouge && performance.now() - s.t0 < 450;
+        if (e.type === 'pointerup' && s.ecran && bref) agir('ecran');
+        else if (!bref && s.libre) arreterAuto();   // au doigt, un simple glissement fait défiler la page : il ne compte pas
         reveiller();
     }
     function quitter() { if (!etat.saisie) { survoler(null); suivre(0, 0); } }
@@ -915,8 +917,9 @@ export function demarrer(poste, options) {
     const redim = new ResizeObserver(ajuster);
     /* ── Invite et défilement automatique (jamais en mouvement réduit) ── */
     const journal = [];             // contrôle d'atelier : ce qui s'est joué, dans l'ordre
-    const PAUSE_AUTO = 7000;
-    let autoFini = reduit || capture || coupee, minuteur = 0, survolScene = false;
+    const PAUSE_AUTO = 4000;   // un exemple toutes les 4 s, le premier 4 s après l'ouverture de la page
+    const FLECHES = new Set(['precedent', 'suivant', 'haut', 'bas']);
+    let autoFini = reduit || capture || coupee, minuteur = 0;
     function inviter() {
         // Une seule fois : l'écran, baissé de 15°, se relève vers nous et reste droit.
         journal.push({ t: Math.round(performance.now()), quoi: 'invite' });
@@ -930,19 +933,19 @@ export function demarrer(poste, options) {
                 etat.tang = etat.vTang = 0;
             });
         }, 0);   // l'image d'attente le montrait déjà baissé : il se relève dès que la 3D est là
-        planifier();
+        planifier(Math.max(1000, PAUSE_AUTO - performance.now()));
     }
     function arreterAuto() {
         autoFini = true;
         clearTimeout(minuteur);
     }
-    function planifier() {
+    function planifier(delai = PAUSE_AUTO) {
         clearTimeout(minuteur);
-        if (autoFini || fini || !visible || !ongletVisible || survolScene) return;
-        minuteur = setTimeout(tourAuto, PAUSE_AUTO);
+        if (autoFini || fini || !visible || !ongletVisible) return;
+        minuteur = setTimeout(tourAuto, delai);
     }
     function tourAuto() {
-        if (autoFini || fini || !visible || !ongletVisible || survolScene || occupe || etat.saisie) { planifier(); return; }
+        if (autoFini || fini || !visible || !ongletVisible || occupe || etat.saisie) { planifier(300); return; }
         // la touche ▶ s'enfonce d'abord, puis l'écran glisse : on comprend que c'est elle qui change les pages
         journal.push({ t: Math.round(performance.now()), quoi: 'appui-auto' });
         enfoncer('suivant');
@@ -952,17 +955,7 @@ export function demarrer(poste, options) {
             planifier();
         }, 260);
     }
-    function entrer(e) {
-        if (e.pointerType !== 'mouse') return;
-        survolScene = true;
-        clearTimeout(minuteur);
-    }
-    function sortirScene(e) {
-        quitter();
-        if (e.pointerType !== 'mouse') return;
-        survolScene = false;
-        planifier();
-    }
+    function sortirScene() { quitter(); }   // le survol ne suspend plus le défilement automatique
     const vueObs = new IntersectionObserver((entrees) => {
         entrees.forEach((en) => {
             visible = en.isIntersecting;
@@ -1002,7 +995,6 @@ export function demarrer(poste, options) {
         zone.removeEventListener('pointerup', lacher);
         zone.removeEventListener('pointercancel', lacher);
         zone.removeEventListener('pointerleave', sortirScene);
-        zone.removeEventListener('pointerenter', entrer);
         zone.removeEventListener('touchmove', retenirDefilement);
         zone.removeEventListener('contextmenu', sansMenu);
         poste.removeEventListener('keydown', touche);
@@ -1059,7 +1051,6 @@ export function demarrer(poste, options) {
         zone.addEventListener('pointerup', lacher);
         zone.addEventListener('pointercancel', lacher);
         zone.addEventListener('pointerleave', sortirScene);
-        zone.addEventListener('pointerenter', entrer);
         zone.addEventListener('touchmove', retenirDefilement, { passive: false });
         zone.addEventListener('contextmenu', sansMenu);
         poste.addEventListener('keydown', touche);
