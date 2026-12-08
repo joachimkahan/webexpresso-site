@@ -729,7 +729,7 @@ export function demarrer(poste, options) {
         animer(640, (t) => { vue.glisse.t = t; ecranSale = true; }, () => { vue.glisse = null; ecranSale = true; occupe = false; });
         image((ex + sens + EXEMPLES.length) % EXEMPLES.length, vue.te);
     }
-    async function changerTeinte() {
+    async function changerTeinte(auto = false) {
         if (occupe) return;
         occupe = true;
         const te = (vue.te + 1) % TEINTES.length;
@@ -737,7 +737,8 @@ export function demarrer(poste, options) {
         vue.volet = { ancienne: vue.img, t: 0 };
         vue.te = te;
         vue.img = im;
-        annoncer();
+        annoncer(auto);
+        journal.push({ t: Math.round(performance.now()), quoi: auto ? 'teinte-auto' : 'teinte' });
         animer(560, (t) => { vue.volet.t = t; ecranSale = true; }, () => { vue.volet = null; ecranSale = true; occupe = false; });
     }
     function agir(action) {
@@ -919,7 +920,7 @@ export function demarrer(poste, options) {
     const journal = [];             // contrôle d'atelier : ce qui s'est joué, dans l'ordre
     const PAUSE_AUTO = 4000;   // un exemple toutes les 4 s, le premier 4 s après l'ouverture de la page
     const FLECHES = new Set(['precedent', 'suivant', 'haut', 'bas']);
-    let autoFini = reduit || capture || coupee, minuteur = 0;
+    let autoFini = reduit || capture || coupee, minuteur = 0, tourTeinte = false;   // tourTeinte : le prochain tour change la teinte
     function inviter() {
         // Une seule fois : l'écran, baissé de 15°, se relève vers nous et reste droit.
         journal.push({ t: Math.round(performance.now()), quoi: 'invite' });
@@ -946,12 +947,15 @@ export function demarrer(poste, options) {
     }
     function tourAuto() {
         if (autoFini || fini || !visible || !ongletVisible || occupe || etat.saisie) { planifier(300); return; }
-        // la touche ▶ s'enfonce d'abord, puis l'écran glisse : on comprend que c'est elle qui change les pages
+        // en alternance : la touche ▶ s'enfonce et l'écran glisse, puis la touche des teintes s'enfonce et l'écran
+        // change de teinte ; la touche part d'abord, pour qu'on comprenne que c'est elle qui fait le changement
+        const teinte = tourTeinte;
+        tourTeinte = !tourTeinte;
         journal.push({ t: Math.round(performance.now()), quoi: 'appui-auto' });
-        enfoncer('suivant');
+        enfoncer(teinte ? 'teinte' : 'suivant');
         setTimeout(() => {
             if (autoFini || fini) return;
-            changerExemple(1, true);
+            if (teinte) changerTeinte(true); else changerExemple(1, true);
             planifier();
         }, 260);
     }
