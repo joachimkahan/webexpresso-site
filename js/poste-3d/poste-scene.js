@@ -1,20 +1,23 @@
-// poste-scene.js : le poste de démonstration en 3D (écran sur pied en métal brossé, clavier), posé sur le comptoir dessiné
-// en CSS (_source/ajouts-poste.css).
+// poste-scene.js : le poste de démonstration en 3D (écran sur pied en métal brossé, clavier, tasse à expresso), posé sur
+// le plateau de chêne dessiné en CSS (_source/ajouts-poste.css).
 // Construit par le code. Les touches mises en valeur pilotent l'écran : exemple précédent / suivant, rapprocher,
 // éloigner, déplacer la vue, changer la teinte. Rendu seulement pendant un geste, une transition ou un ressort.
 import * as THREE from '../vendor/three/three.module.js';
 import { RoomEnvironment } from '../vendor/three/addons/environments/RoomEnvironment.js';
+import { construireExpresso } from './tasse-expresso.js';   // tasse à expresso posée sur le plateau
 
 // Les textes que le script écrit, dans la langue de la page (français par défaut)
 const ANGLAIS = /^en(-|$)/i.test(document.documentElement.lang || '');
+// fichier : début du nom des images (assets/poste/ecrans/‹fichier›-‹teinte›.webp) ; seul l'écran WebExpresso a sa version anglaise
 const EXEMPLES = [
+    { id: 'webexpresso', nom: 'WebExpresso, votre site avant de le payer', en: 'WebExpresso, your website before you pay for it', fichierEn: 'webexpresso-en' },
     { id: 'grand-nom', nom: 'Le Grand Nom, pour un ébéniste', en: 'The Big Name, for a cabinetmaker' },
     { id: 'fenetre', nom: 'La Fenêtre, pour un vigneron', en: 'The Window, for a winegrower' },
     { id: 'deux-moities', nom: 'Deux moitiés, pour un torréfacteur', en: 'Two Halves, for a coffee roaster' },
     { id: 'arche', nom: 'L’Arche, pour un traiteur', en: 'The Arch, for a caterer' },
     { id: 'colonnes', nom: 'Les Colonnes, pour un caviste', en: 'The Columns, for a wine shop' },
     { id: 'plan-et-piece', nom: 'Plan et pièce, pour un menuisier', en: 'Plan and Piece, for a joiner' },
-].map((e) => ({ id: e.id, nom: ANGLAIS ? e.en : e.nom }));
+].map((e) => ({ id: e.id, nom: ANGLAIS ? e.en : e.nom, fichier: (ANGLAIS && e.fichierEn) || e.id }));
 const TEINTES = [
     { id: 'maquette', nom: 'teinte d’origine', en: 'original colours' },
     { id: 'cobalt', nom: 'teinte cobalt', en: 'cobalt colours' },
@@ -22,14 +25,16 @@ const TEINTES = [
 ].map((t) => ({ id: t.id, nom: ANGLAIS ? t.en : t.nom }));
 const ZOOMS = [1, 1.3, 1.65];
 
-const ANGLE_REPOS = 0;           // droit, de face, au repos
-const ANGLE_ARRIVEE = -0.52;     // au lancement de la page, tourné de 30° : il pivote une fois et finit droit
+// L'écran seul bouge, sur son pied ; le clavier reste posé. Tangage positif = tête baissée.
+const DEG = Math.PI / 180;
+const BASCULE_ARRIVEE = 15 * DEG;                          // au lancement : baissé de 15°, il se relève une fois
+const SURVOL_LACET = 5 * DEG, SURVOL_TANGAGE = 4 * DEG;    // il suit un peu la souris qui le survole
+const LACET_MAX = 45 * DEG;                                // maintien appuyé : de côté
+const BAISSE_MAX = 20 * DEG, LEVE_MAX = 10 * DEG;          // vers le bas (au-delà, il toucherait son bras), vers le haut
 const ELEVATION = 0.30;          // la caméra regarde le bureau d'un peu au-dessus (23°)
-const ANGLE_MAX = 0.62;          // le glisser ne retourne jamais l'ordinateur
-const ELEV_MAX = 0.14;
-const DISTANCE = 5.75;          // rapproché : écran et clavier prennent plus de place (6.65 avant)
-const VISEE = new THREE.Vector3(0.04, 0.81, 0.06);    // visée un peu plus haute : le poste descend, la légende au-dessus reste libre
-const VISEE_X_GRAND = -0.15;     // dès 1000 px, le poste est décalé à droite en permanence (au centre sur tablette et téléphone)
+let DISTANCE = 5.1;              // téléphone et tablette ; recalculée dans ajuster()
+const VISEE = new THREE.Vector3(0, 0.76, 0.06);
+const VISEE_X_GRAND = 0;         // poste exactement au centre
 const ECRAN_L = 1024, ECRAN_H = 640;
 
 const lisse = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -181,12 +186,12 @@ export function demarrer(poste, options) {
     const zone = poste.querySelector('[data-poste-scene]');
     if (!zone || poste.dataset.posteLance) return null;
     poste.dataset.posteLance = '1';
+    // « Arrêter les animations » (pied de page, js/site.js) : ni arrivée, ni défilement automatique
+    const racineHtml = document.documentElement;
+    const coupee = racineHtml.classList.contains('ambiance-coupee') && !capture;
 
     const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reduit = mouvementReduit.matches && !capture;
-    // « Arrêter les animations » (pied de page, js/site.js) : ni pivot d'arrivée, ni défilement automatique
-    const racineHtml = document.documentElement;
-    const coupee = racineHtml.classList.contains('ambiance-coupee') && !capture;
     const auDoigt = window.matchMedia('(pointer: coarse)').matches;
 
     let renderer;
@@ -251,7 +256,7 @@ export function demarrer(poste, options) {
         voyant: garder(new THREE.MeshStandardMaterial({ color: couleur(caramel), roughness: 0.4 })),
     };
 
-    const poste3d = new THREE.Group();     // tourne au geste du visiteur
+    const poste3d = new THREE.Group();     // l'écran et le clavier
     scene.add(poste3d);
     const ombres = (o, porte, recoit) => { o.castShadow = porte; o.receiveShadow = recoit; return o; };
     const maille = (g, m, parent, porte = true, recoit = true) => {
@@ -275,22 +280,34 @@ export function demarrer(poste, options) {
 
     const U = 0.076;
     const KL = 19.2 * U, KP = 5.75 * U, KE = 0.05;
-    const CLAVIER_X = -0.12, CLAVIER_Z = 0.4;
+    const CLAVIER_X = 0, CLAVIER_Z = 0.095, CLAVIER_ECHELLE = 1.25;
 
     /* L'écran */
+    const BASE_Z = -0.19, BASE_E = 0.026;
+    const moniteur = new THREE.Group();    // pivote de côté autour du centre de son socle
+    moniteur.position.set(0, 0, -0.36 + BASE_Z);
+    poste3d.add(moniteur);
     const ecranG = new THREE.Group();
-    ecranG.position.set(0, 0, -0.36);
-    poste3d.add(ecranG);
+    ecranG.position.set(0, 0, -BASE_Z);
+    moniteur.add(ecranG);
     const BAS = 0.5, L_E = 1.6, H_E = 1.0, MENTON = 0.11, BORD = 0.055;
     const LO = L_E + 2 * BORD, HO = H_E + MENTON + BORD;
     const yCentre = BAS + HO / 2, yEcran = BAS + MENTON + H_E / 2;
-    const facade = maille(boite(LO, HO, 0.07, 0.05, 0.016), matiere.coque, ecranG);
+    // la dalle bascule autour de la charnière : un groupe posé sur son axe, puis le repère ramené à celui du pied
+    const rotule = new THREE.Vector3(0, yCentre - 0.07, -0.205);
+    const tete = new THREE.Group();
+    tete.position.copy(rotule);
+    ecranG.add(tete);
+    const panneau = new THREE.Group();
+    panneau.position.copy(rotule).negate();
+    tete.add(panneau);
+    const facade = maille(boite(LO, HO, 0.07, 0.05, 0.016), matiere.coque, panneau);
     facade.position.set(0, yCentre, 0);
-    const dos = maille(boite(1.24, 0.78, 0.13, 0.16, 0.055, 5), matiere.coque, ecranG);
+    const dos = maille(boite(1.24, 0.78, 0.13, 0.16, 0.055, 5), matiere.coque, panneau);
     dos.position.set(0, yCentre - 0.02, -0.085);
-    const cadreNoir = maille(new THREE.PlaneGeometry(L_E + 0.03, H_E + 0.03), matiere.noir, ecranG, false, false);
+    const cadreNoir = maille(new THREE.PlaneGeometry(L_E + 0.03, H_E + 0.03), matiere.noir, panneau, false, false);
     cadreNoir.position.set(0, yEcran, 0.0352);
-    const voyant = maille(new THREE.CircleGeometry(0.011, 20), matiere.voyant, ecranG, false, false);
+    const voyant = maille(new THREE.CircleGeometry(0.011, 20), matiere.voyant, panneau, false, false);
     voyant.position.set(LO / 2 - 0.12, BAS + MENTON / 2, 0.0352);
 
     // La toile de l'écran, redessinée seulement quand elle change
@@ -303,7 +320,7 @@ export function demarrer(poste, options) {
         color: couleur([0, 0, 0]), emissive: couleur([255, 255, 255]), emissiveMap: tEcran,
         roughness: 0.14, metalness: 0, envMapIntensity: 0.55, toneMapped: false,
     }));
-    const ecran = maille(new THREE.PlaneGeometry(L_E, H_E), vitre, ecranG, false, false);
+    const ecran = maille(new THREE.PlaneGeometry(L_E, H_E), vitre, panneau, false, false);
     ecran.position.set(0, yEcran, 0.0356);
     // Le reflet du verre : une bande claire très légère qui glisse quand l'ordinateur tourne
     const tReflet = (() => {
@@ -323,15 +340,13 @@ export function demarrer(poste, options) {
     tReflet.wrapS = THREE.ClampToEdgeWrapping;
     const reflet = maille(new THREE.PlaneGeometry(L_E, H_E), garder(new THREE.MeshBasicMaterial({
         map: tReflet, transparent: true, opacity: 0.075, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
-    })), ecranG, false, false);
+    })), panneau, false, false);
     reflet.position.set(0, yEcran, 0.0362);
     reflet.renderOrder = 2;
 
     // Le pied : une base plate et fine, un bras plat incliné, une charnière au dos de l'écran, tout en métal brossé
-    const BASE_Z = -0.19, BASE_E = 0.026;
     const base = maille(pave(0.66, 0.4, BASE_E, 0.1, 0.009, 3), matiere.pied, ecranG);
     base.position.z = BASE_Z;
-    const rotule = new THREE.Vector3(0, yCentre - 0.07, -0.205);
     const pied = new THREE.Vector3(0, BASE_E - 0.004, BASE_Z - 0.14);
     const axe = rotule.clone().sub(pied);
     const longueur = axe.length() + 0.05;
@@ -345,7 +360,7 @@ export function demarrer(poste, options) {
     const bras = maille(gBras, matiere.pied, ecranG);
     bras.position.copy(pied).addScaledVector(axe, 0.5);
     bras.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axe.clone().normalize());
-    const platine = maille(boite(0.3, 0.26, 0.022, 0.05, 0.007), matiere.coque, ecranG);
+    const platine = maille(boite(0.3, 0.26, 0.022, 0.05, 0.007), matiere.coque, panneau);
     platine.position.set(0, rotule.y, -0.158);
     const charniere = maille(new THREE.CylinderGeometry(0.036, 0.036, 0.26, 40), matiere.pied, ecranG);
     charniere.rotation.z = Math.PI / 2;
@@ -362,6 +377,7 @@ export function demarrer(poste, options) {
     /* Le clavier : cadre en métal brossé, fond sombre, touches crème sculptées et gravées */
     const clavier = new THREE.Group();
     clavier.position.set(CLAVIER_X, 0, CLAVIER_Z);
+    clavier.scale.setScalar(CLAVIER_ECHELLE);
     clavier.rotation.x = 0.035;
     poste3d.add(clavier);
     maille(pave(KL, KP, KE, 0.05, 0.012, 3), matiere.pied, clavier);
@@ -508,16 +524,25 @@ export function demarrer(poste, options) {
         touches[a.action] = { groupe: g, mat, base: mat.color.clone(), enfonce: 0, survol: 0 };
     });
     ecran.userData.action = 'ecran';
-    zonesClic.push(ecran);
+    facade.userData.action = dos.userData.action = 'cadre';
+    zonesClic.push(ecran, facade, dos);
+
+    /* La tasse à expresso posée dans un coin du comptoir (porcelaine espresso/ivoire, crème tigrée brillante, cuillère) */
+    const expresso = construireExpresso(poste, nuit, matiere.pied);
+    expresso.disposables.forEach((o) => garder(o));
+    const tasseCoin = expresso.groupe;
+    tasseCoin.rotation.y = -0.34;   // anse vers la droite-avant, cuillère bien lisible sur la soucoupe
+    poste3d.add(tasseCoin);
 
     /* Lumières */
     const principale = new THREE.DirectionalLight(couleur(papierBlanc), 2.8);
     principale.position.set(-3.2, 5.2, 3.6);
     principale.target.position.set(0, 0.4, 0);
     principale.castShadow = true;
-    principale.shadow.mapSize.set(1024, 1024);
+    const tailleOmbre = auDoigt ? 1024 : 2048;
+    principale.shadow.mapSize.set(tailleOmbre, tailleOmbre);
     const oc = principale.shadow.camera;
-    oc.left = -2; oc.right = 2; oc.top = 2; oc.bottom = -2; oc.near = 2; oc.far = 12;
+    oc.left = -3.0; oc.right = 3.0; oc.top = 2.4; oc.bottom = -2.4; oc.near = 2; oc.far = 13;
     principale.shadow.bias = -0.0005;
     principale.shadow.normalBias = 0.02;
     principale.shadow.radius = 4;
@@ -529,7 +554,7 @@ export function demarrer(poste, options) {
     /* ── L'écran : images, transitions ── */
     const images = new Map();
     function image(ex, te) {
-        const cle = `${EXEMPLES[ex].id}-${TEINTES[te].id}`;
+        const cle = `${EXEMPLES[ex].fichier}-${TEINTES[te].id}`;
         if (!images.has(cle)) {
             const im = new Image();
             im.decoding = 'async';
@@ -575,11 +600,11 @@ export function demarrer(poste, options) {
     }
 
     /* ── État et boucle de rendu à la demande ── */
-    const etat = { angle: (capture || reduit || coupee) ? 0 : ANGLE_ARRIVEE, vitesse: 0, elev: 0, vElev: 0, saisie: null };
+    const etat = { lacet: 0, vLacet: 0, tang: (capture || reduit || coupee) ? 0 : BASCULE_ARRIVEE, vTang: 0, cibleLacet: 0, cibleTang: 0, saisie: null };
     const anims = new Set();
     let visible = capture, ongletVisible = !document.hidden, boucle = false, fini = false, prete = false;
     let dernier = 0, ecranSale = true, invitee = capture || reduit || coupee;
-    let tenu = !(capture || reduit || coupee), animArrivee = null;   // tenu : gardé de profil jusqu'à son quart de tour
+    let tenu = !(capture || reduit || coupee), animArrivee = null;   // tenu : gardé baissé jusqu'à ce qu'il se relève
 
     function animer(duree, pas, fin) {
         const a = { debut: performance.now(), duree: reduit ? 0 : duree, pas, fin };
@@ -598,18 +623,20 @@ export function demarrer(poste, options) {
     }
 
     function placerCamera() {
-        const el = ELEVATION + etat.elev;
+        const el = ELEVATION;
         camera.position.set(VISEE.x, VISEE.y + Math.sin(el) * DISTANCE, VISEE.z + Math.cos(el) * DISTANCE);
         camera.lookAt(VISEE);
     }
-    let ombreAngle = NaN;
+    let ombrePose = '';
     let rendus = 0;                 // nombre d'images dessinées (contrôle d'atelier : rien au repos)
     function rendre() {
         rendus++;
-        poste3d.rotation.y = ANGLE_REPOS + etat.angle;
-        tReflet.offset.x = -0.12 + etat.angle * 0.55;
-        if (ombreAngle !== poste3d.rotation.y) {
-            ombreAngle = poste3d.rotation.y;
+        moniteur.rotation.y = etat.lacet;
+        tete.rotation.x = etat.tang;
+        tReflet.offset.x = -0.12 + etat.lacet * 0.55 + etat.tang * 0.4;
+        const pose = etat.lacet + ' ' + etat.tang;
+        if (ombrePose !== pose) {
+            ombrePose = pose;
             renderer.shadowMap.needsUpdate = true;
         }
         Object.values(touches).forEach((t) => {
@@ -621,25 +648,24 @@ export function demarrer(poste, options) {
         renderer.render(scene, camera);
     }
 
+    const loin = (v, cible, vitesse) => Math.abs(v - cible) > 0.0004 || Math.abs(vitesse) > 0.0004;
     function enMouvement() {
-        return anims.size > 0 || !!etat.saisie || (!tenu && (Math.abs(etat.angle) > 0.0004 || Math.abs(etat.vitesse) > 0.0004))
-            || Math.abs(etat.elev) > 0.0004 || Math.abs(etat.vElev) > 0.0004;
+        return anims.size > 0 || !!etat.saisie || (!tenu && (loin(etat.lacet, etat.cibleLacet, etat.vLacet)
+            || loin(etat.tang, etat.cibleTang, etat.vTang)));
     }
     function trame(maintenant) {
         const dt = Math.min(0.05, (maintenant - dernier) / 1000 || 0.016);
         dernier = maintenant;
         [...anims].forEach((a) => avancer(a, maintenant));
-        if (!etat.saisie) {
-            // ressort doux, presque amorti : l'ordinateur revient de trois quarts sans rebondir deux fois
+        if (!etat.saisie && !tenu) {
+            // ressort doux, presque amorti : l'écran revient sans rebondir deux fois
             const k = 26, c = 2 * Math.sqrt(k) * 0.82;
-            if (!tenu) {
-                etat.vitesse += (-k * etat.angle - c * etat.vitesse) * dt;
-                etat.angle += etat.vitesse * dt;
-            }
-            etat.vElev += (-k * etat.elev - c * etat.vElev) * dt;
-            etat.elev += etat.vElev * dt;
-            if (Math.abs(etat.angle) < 0.0004 && Math.abs(etat.vitesse) < 0.0004) etat.angle = etat.vitesse = 0;
-            if (Math.abs(etat.elev) < 0.0004 && Math.abs(etat.vElev) < 0.0004) etat.elev = etat.vElev = 0;
+            etat.vLacet += (-k * (etat.lacet - etat.cibleLacet) - c * etat.vLacet) * dt;
+            etat.lacet += etat.vLacet * dt;
+            etat.vTang += (-k * (etat.tang - etat.cibleTang) - c * etat.vTang) * dt;
+            etat.tang += etat.vTang * dt;
+            if (!loin(etat.lacet, etat.cibleLacet, etat.vLacet)) { etat.lacet = etat.cibleLacet; etat.vLacet = 0; }
+            if (!loin(etat.tang, etat.cibleTang, etat.vTang)) { etat.tang = etat.cibleTang; etat.vTang = 0; }
         }
         rendre();
         if (!enMouvement()) arreterBoucle();
@@ -728,15 +754,25 @@ export function demarrer(poste, options) {
         }
     }
 
-    /* ── Geste du visiteur : glisser pour tourner, toucher une touche pour la presser ── */
+    /* ── Geste du visiteur : survoler l'écran le fait suivre un peu, maintenir appuyé le déplace, une touche se presse ── */
     const raycaster = new THREE.Raycaster();
     const pointeur = new THREE.Vector2();
+    const point = new THREE.Vector3();      // dernier endroit visé
     function viser(e) {
         const r = canevas.getBoundingClientRect();
         pointeur.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        scene.updateMatrixWorld();
         raycaster.setFromCamera(pointeur, camera);
         const hit = raycaster.intersectObjects(zonesClic, false)[0];
+        if (hit) point.copy(hit.point);
         return hit ? hit.object.userData.action : null;
+    }
+    const surMoniteur = (action) => action === 'ecran' || action === 'cadre';
+    function suivre(nx, ny) {
+        if (etat.cibleLacet === nx * SURVOL_LACET && etat.cibleTang === -ny * SURVOL_TANGAGE) return;
+        etat.cibleLacet = nx * SURVOL_LACET;
+        etat.cibleTang = -ny * SURVOL_TANGAGE;
+        reveiller();
     }
     let survolee = null;
     function survoler(action) {
@@ -744,25 +780,34 @@ export function demarrer(poste, options) {
         if (survolee && touches[survolee]) { const t = touches[survolee]; animer(160, (p) => { t.survol = Math.min(t.survol, 1 - p); }); }
         survolee = action;
         if (action && touches[action]) { const t = touches[action]; animer(160, (p) => { t.survol = Math.max(t.survol, p); }); }
-        zone.classList.toggle('poste-sur-touche', !!action);
+        zone.classList.toggle('poste-sur-touche', !!touches[action]);
+        zone.classList.toggle('poste-sur-ecran', surMoniteur(action));
     }
+    let appuiLong = 0;
     function poser(e) {
         if (e.button !== 0 || etat.saisie) return;
         invitee = true;
         arreterAuto();
+        const action = viser(e);
+        if (!action) return;
         if (tenu) {
-            // la main reprend l'ordinateur là où il en est de son quart de tour
+            // la main reprend l'écran là où il en est de son relèvement
             if (animArrivee) { anims.delete(animArrivee); animArrivee = null; }
             tenu = false;
-            etat.vitesse = 0;
+            etat.vTang = 0;
         }
-        const action = viser(e);
-        if (action && action !== 'ecran') {
+        if (!surMoniteur(action)) {
             e.preventDefault();
             agir(action);
             return;
         }
-        etat.saisie = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, ecran: action === 'ecran', bouge: false, type: e.pointerType };
+        etat.saisie = {
+            id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now(),
+            ecran: action === 'ecran', bouge: false, type: e.pointerType, libre: e.pointerType !== 'touch',
+        };
+        // au doigt, un glissement vertical fait défiler la page ; après un appui maintenu, l'écran suit dans tous les sens
+        if (e.pointerType === 'touch') appuiLong = setTimeout(() => { if (etat.saisie) etat.saisie.libre = true; }, 300);
+        else e.preventDefault();
         if (!reduit) {
             zone.setPointerCapture(e.pointerId);
             zone.classList.add('poste-saisie');
@@ -771,32 +816,37 @@ export function demarrer(poste, options) {
     }
     function deplacer(e) {
         if (etat.saisie && e.pointerId === etat.saisie.id) {
-            const dx = e.clientX - etat.saisie.x, dy = e.clientY - etat.saisie.y;
-            etat.saisie.x = e.clientX;
-            etat.saisie.y = e.clientY;
-            if (Math.hypot(e.clientX - etat.saisie.x0, e.clientY - etat.saisie.y0) > 6) etat.saisie.bouge = true;
+            const s = etat.saisie;
+            const dx = e.clientX - s.x, dy = e.clientY - s.y;
+            s.x = e.clientX;
+            s.y = e.clientY;
+            if (Math.hypot(e.clientX - s.x0, e.clientY - s.y0) > 6) s.bouge = true;
             if (reduit) return;
-            const r = zone.getBoundingClientRect();
-            // au-delà de la butée, le glisser résiste (élastique), jamais de demi-tour
-            const resiste = (v, max) => (Math.abs(v) > max ? 0.25 : 1);
-            etat.angle = borne(etat.angle + (dx / r.width) * 2.6 * resiste(etat.angle, ANGLE_MAX), -ANGLE_MAX - 0.15, ANGLE_MAX + 0.15);
-            if (etat.saisie.type === 'mouse') etat.elev = borne(etat.elev + (dy / r.height) * 0.6, -ELEV_MAX, ELEV_MAX);
-            etat.vitesse = 0;
-            etat.vElev = 0;
+            etat.lacet = borne(etat.lacet + dx * 0.005, -LACET_MAX, LACET_MAX);
+            if (s.libre) etat.tang = borne(etat.tang + dy * 0.004, -LEVE_MAX, BAISSE_MAX);
+            etat.vLacet = etat.vTang = 0;
             reveiller();
         } else if (e.pointerType === 'mouse') {
-            survoler(viser(e));
+            const action = viser(e);
+            survoler(action);
+            if (!reduit && !tenu && surMoniteur(action)) suivre(borne(point.x / (LO / 2), -1, 1), borne((point.y - yCentre) / (HO / 2), -1, 1));
+            else suivre(0, 0);
         }
     }
     function lacher(e) {
         if (!etat.saisie || e.pointerId !== etat.saisie.id) return;
         const s = etat.saisie;
         etat.saisie = null;
+        clearTimeout(appuiLong);
         zone.classList.remove('poste-saisie');
-        if (e.type === 'pointerup' && s.ecran && !s.bouge) agir('ecran');
+        etat.cibleLacet = etat.cibleTang = 0;
+        // un clic bref change d'exemple ; un appui maintenu ne fait que tenir l'écran
+        if (e.type === 'pointerup' && s.ecran && !s.bouge && performance.now() - s.t0 < 450) agir('ecran');
         reveiller();
     }
-    function quitter() { if (!etat.saisie) survoler(null); }
+    function quitter() { if (!etat.saisie) { survoler(null); suivre(0, 0); } }
+    function retenirDefilement(e) { if (etat.saisie && etat.saisie.libre && !reduit && e.cancelable) e.preventDefault(); }
+    function sansMenu(e) { if (etat.saisie && etat.saisie.type === 'touch') e.preventDefault(); }
 
     /* ── Clavier et boutons pour lecteurs d'écran ── */
     const commandes = poste.querySelector('[data-poste-commandes]');
@@ -816,13 +866,45 @@ export function demarrer(poste, options) {
     }
 
     /* ── Taille, visibilité, préférences ── */
+    // La tasse fait face aux boutons : à droite, sur l'axe de la colonne, à leur hauteur. Le point voulu à l'écran
+    // est reporté sur le plateau, et la taille se règle sur la place laissée par le clavier.
+    function placerTasse(l, h, grand) {
+        const camY = VISEE.y + Math.sin(ELEVATION) * DISTANCE;
+        const camZ = VISEE.z + Math.cos(ELEVATION) * DISTANCE;
+        const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+        if (!grand) {
+            const prof = camY * Math.sin(ELEVATION) + (camZ + 0.52) * Math.cos(ELEVATION);
+            const demiL = prof * tan * (l / h);
+            tasseCoin.scale.setScalar(0.36);
+            tasseCoin.position.set(Math.min(demiL - expresso.rayonSoucoupe * 0.36 - 0.08, 0.76), 0, -0.52);
+            return;
+        }
+        camera.updateMatrixWorld();
+        const axe = l / 2 - (l / 2 - h * 0.383) / 2;          // distance du centre de la page à l'axe de la colonne de droite
+        const rayon = new THREE.Vector3(axe / (l / 2), 1 - 2 * 0.845, 0.5).unproject(camera).sub(camera.position).normalize();
+        const ici = camera.position.clone().addScaledVector(rayon, -camera.position.y / rayon.y);
+        const prof = camera.position.distanceTo(ici);
+        const parMetre = h / (2 * prof * tan);                // pixels par mètre à cette profondeur
+        const place = Math.min(axe - h * 0.43, l / 2 - axe) - 14;   // du centre voulu au clavier ou au bord
+        const echelle = Math.min(0.58, place / (expresso.rayonSoucoupe * 1.2 * parMetre));
+        tasseCoin.scale.setScalar(echelle);
+        tasseCoin.position.set(ici.x - expresso.rayonSoucoupe * echelle * 0.12, 0, ici.z);   // anse et cuillère débordent à droite
+    }
     function ajuster() {
         const l = capture ? 1600 : zone.clientWidth, h = capture ? 1400 : zone.clientHeight;
         if (!l || !h) return;
-        VISEE.x = window.matchMedia('(min-width: 1000px)').matches ? VISEE_X_GRAND : 0.04;
+        const grand = window.matchMedia('(min-width: 1000px)').matches;
+        VISEE.x = grand ? VISEE_X_GRAND : 0;
+        DISTANCE = grand ? 5.65 : 5.1;   // dès 1000 px, écran et clavier réduits de 10 %
+        VISEE.y = grand ? 0.72 : 0.76;
+        clavier.position.z = grand ? 0.28 : CLAVIER_Z;   // dès 1000 px, le clavier descend un peu
+        renderer.shadowMap.needsUpdate = true;
+        placerCamera();
         renderer.setSize(l, h, false);
         camera.aspect = l / h;
         camera.updateProjectionMatrix();
+        placerTasse(l, h, grand && !capture);
+        tasseCoin.visible = !capture;   // l'image de secours reste sans tasse : sa place dépend de la largeur
         if (!boucle && prete) rendre();
     }
     const redim = new ResizeObserver(ajuster);
@@ -831,16 +913,16 @@ export function demarrer(poste, options) {
     const PAUSE_AUTO = 7000;
     let autoFini = reduit || capture || coupee, minuteur = 0, survolScene = false;
     function inviter() {
-        // Une seule fois : l'ordinateur, posé de profil, se tourne vers nous et reste de face.
+        // Une seule fois : l'écran, baissé de 15°, se relève vers nous et reste droit.
         journal.push({ t: Math.round(performance.now()), quoi: 'invite' });
         setTimeout(() => {
             if (!tenu || fini) return;
-            const depart = etat.angle;
+            const depart = etat.tang;
             const doux = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-            animArrivee = animer(1800, (t) => { etat.angle = depart * (1 - doux(t)); }, () => {
+            animArrivee = animer(1800, (t) => { etat.tang = depart * (1 - doux(t)); }, () => {
                 animArrivee = null;
                 tenu = false;
-                etat.angle = etat.vitesse = 0;
+                etat.tang = etat.vTang = 0;
             });
         }, 350);
         planifier();
@@ -891,30 +973,33 @@ export function demarrer(poste, options) {
         ongletVisible = !document.hidden;
         if (ongletVisible) { reveiller(); planifier(); } else { arreterBoucle(); clearTimeout(minuteur); }
     };
-    const surAmbiance = new MutationObserver(() => { if (racineHtml.classList.contains('ambiance-coupee')) arreterAuto(); });
     const surMouvement = () => {
         reduit = mouvementReduit.matches;
         if (reduit) arreterAuto();
-        if (reduit) { tenu = false; if (animArrivee) { anims.delete(animArrivee); animArrivee = null; } etat.angle = etat.vitesse = etat.elev = etat.vElev = 0; }
+        if (reduit) { tenu = false; if (animArrivee) { anims.delete(animArrivee); animArrivee = null; } etat.lacet = etat.vLacet = etat.tang = etat.vTang = etat.cibleLacet = etat.cibleTang = 0; }
         rendre();
     };
+    const surAmbiance = new MutationObserver(() => { if (racineHtml.classList.contains('ambiance-coupee')) arreterAuto(); });
 
     function arreter() {
         if (fini) return;
         fini = true;
         clearTimeout(minuteur);
+        clearTimeout(appuiLong);
         renderer.setAnimationLoop(null);
         redim.disconnect();
         vueObs.disconnect();
-        surAmbiance.disconnect();
         document.removeEventListener('visibilitychange', surOnglet);
         mouvementReduit.removeEventListener('change', surMouvement);
+        surAmbiance.disconnect();
         zone.removeEventListener('pointerdown', poser);
         zone.removeEventListener('pointermove', deplacer);
         zone.removeEventListener('pointerup', lacher);
         zone.removeEventListener('pointercancel', lacher);
         zone.removeEventListener('pointerleave', sortirScene);
         zone.removeEventListener('pointerenter', entrer);
+        zone.removeEventListener('touchmove', retenirDefilement);
+        zone.removeEventListener('contextmenu', sansMenu);
         poste.removeEventListener('keydown', touche);
         poste.removeEventListener('click', auClic);
         poste.classList.remove('poste-est-3d');
@@ -956,6 +1041,8 @@ export function demarrer(poste, options) {
         zone.addEventListener('pointercancel', lacher);
         zone.addEventListener('pointerleave', sortirScene);
         zone.addEventListener('pointerenter', entrer);
+        zone.addEventListener('touchmove', retenirDefilement, { passive: false });
+        zone.addEventListener('contextmenu', sansMenu);
         poste.addEventListener('keydown', touche);
         poste.addEventListener('click', auClic);
         redim.observe(zone);
@@ -975,7 +1062,8 @@ export function demarrer(poste, options) {
                     return [r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height];
                 },
                 vue: () => ({ ex: vue.ex, te: vue.te, zoom: +vue.zoom.toFixed(2), pan: +vue.pan.toFixed(2) }),
-                angle: () => +etat.angle.toFixed(3),
+                angle: () => +etat.lacet.toFixed(3),
+                tangage: () => +etat.tang.toFixed(3),
                 boucle: () => boucle,
                 rendus: () => rendus,
                 journal: () => journal.slice(),

@@ -239,3 +239,178 @@
 @media (prefers-reduced-motion: reduce) {
     .poste-nom { transform: rotate(-2.5deg); }
 }
+
+/* ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   Version de décembre 2026 (maquette p6-choix validée le 08/12) : l'ordinateur au centre, aucun titre visible
+   (le h1 reste pour les moteurs de recherche et les lecteurs d'écran), l'accroche à gauche en miroir de la ligne de
+   l'exemple à droite, les deux boutons empilés en bas à gauche. Fond : mur à la chaux et plateau de chêne clair.
+   Ces règles viennent après les précédentes et les remplacent là où elles se recoupent.
+   Textures (assets/poste/fond/, ambientCG, licence CC0 1.0, retravaillées par script) :
+   - chaux.webp : Plaster003 (https://ambientcg.com/a/Plaster003), enduit teinté crème, contraste fortement réduit ;
+   - bois-chene.webp : Wood094 (https://ambientcg.com/a/Wood094), éclairci, planches décalées, perspective et chant
+     dessinés par script.
+   ════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+.poste {
+    /* teintes de la tasse à expresso (lues par js/poste-3d/tasse-expresso.js ; mêmes valeurs que les jetons
+       --email-espresso et --argile de ajouts-objet3d-scene.css, qui ne s'appliquent qu'à la page Exemples) */
+    --email-espresso: oklch(0.235 0.03 45);
+    --argile: oklch(0.64 0.05 60);
+    --haut-ombre-ecran: drop-shadow(0 0 1px oklch(0.4 0.05 60 / 0.55)) drop-shadow(0 14px 22px oklch(0.3 0.05 60 / 0.22));
+    --haut-fond: oklch(0.945 0.03 84);
+    --haut-halo-a: radial-gradient(ellipse 50% 66% at 50% 52%, oklch(0.88 0.075 80 / 0.8), oklch(0.88 0.075 80 / 0) 72%);
+    --haut-halo-b: radial-gradient(ellipse 100% 55% at 50% 100%, oklch(0.932 0.036 80 / 0.9), oklch(0.932 0.036 80 / 0) 70%);
+    --haut-texte: var(--encre);
+    --haut-doux: var(--encre-douce);
+    --haut-nom: var(--caramel-texte);
+    --haut-fondu: var(--papier);
+    --tuile: clamp(560px, 64vw, 1150px);
+    /* ombres de contact sous le pied de l'écran et le clavier (téléphone : en % de la scène) ; la soucoupe 3D porte la sienne */
+    --ombres:
+        radial-gradient(ellipse 15% 2.6% at 50% 74.5%, oklch(0.28 0.05 55 / 0.36), oklch(0.28 0.05 55 / 0) 72%),
+        radial-gradient(ellipse 47% 3.6% at 50% 92.5%, oklch(0.28 0.05 55 / 0.5), oklch(0.28 0.05 55 / 0) 72%);
+    background:
+        var(--haut-halo-a),
+        var(--haut-halo-b),
+        url("../assets/poste/fond/chaux.webp") 0 0 / 760px,
+        var(--haut-fond);
+    color: var(--haut-texte);
+}
+/* fondu doux vers la section suivante (crème), sur téléphone et tablette */
+.poste::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(28px, 4vw, 56px);
+    background: linear-gradient(to bottom, transparent, var(--haut-fondu));
+    pointer-events: none; z-index: 3;
+}
+.poste .poste-accroche { color: var(--haut-doux); }
+.poste .poste-actions { margin-top: clamp(26px, 3.2vw, 40px); }
+.poste .poste-scene canvas { filter: var(--haut-ombre-ecran); }
+.poste .poste-nom { color: var(--haut-nom); }
+/* les deux boutons du haut de page : le bleu de la marque, le second en contour bleu */
+.poste .bouton {
+    background: var(--bleu);
+    color: var(--papier-blanc);
+    border-color: var(--bleu-fonce);
+    box-shadow: 0 4px 0 var(--bleu-fonce);
+}
+.poste .bouton--clair {
+    background: transparent;
+    color: var(--bleu);
+    border-color: var(--bleu);
+    box-shadow: 0 4px 0 oklch(0.40 0.095 250 / 0.3);
+}
+@media (hover: hover) {
+    .poste .bouton:hover { background: var(--bleu-survol); color: var(--papier-blanc); }
+    .poste .bouton--clair:hover { background: oklch(0.40 0.095 250 / 0.08); color: var(--bleu); }
+}
+.poste .poste-teinte, .poste .poste-legende { color: var(--haut-doux); }
+
+/* le plateau de chêne, et les ombres de contact posées dessus */
+.poste .poste-scene::before {
+    top: var(--poste-comptoir);
+    bottom: 0;
+    height: auto;
+    background:
+        linear-gradient(to bottom, oklch(0.28 0.04 60 / 0.32), oklch(0.28 0.04 60 / 0) 26px),
+        radial-gradient(ellipse 50% 75% at 50% 6%, oklch(0.985 0.035 92 / 0.42), oklch(0.985 0.035 92 / 0) 70%),
+        url("../assets/poste/fond/bois-chene.webp") 50% 0 / var(--tuile) 100% repeat-x;
+    border-top: 1px solid oklch(0.4 0.05 60 / 0.5);
+    box-shadow: 0 12px 18px -12px oklch(0.3 0.05 55 / 0.4);
+}
+.poste .poste-scene::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: var(--ombres);
+}
+
+/* ── Le texte de gauche, en trois niveaux ── */
+.poste-grand, .poste-suite, .poste-prix { display: block; text-wrap: balance; }
+.poste-grand {
+    font-family: var(--police-titre); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em;
+    font-size: clamp(1.375rem, 0.4rem + 1.6vw, 2.375rem); color: var(--encre);
+}
+.poste-suite { margin-top: 0.9em; }
+.poste-prix { margin-top: 0.9em; padding-top: 0.9em; border-top: 1px solid var(--ligne-forte); font-weight: 700; color: var(--encre); }
+
+/* ── Téléphone et tablette : l'ordinateur, la ligne de l'exemple, l'accroche, les boutons ── */
+@media (max-width: 999.98px) {
+    .poste { padding-top: 12px; }
+    .poste .poste-ordinateur { order: 2; }
+    .poste .poste-accroche { order: 3; margin-top: 8px; }
+    .poste .poste-actions { order: 4; }
+    .poste-notes { order: 3; }
+    .poste .poste-accroche, .poste .poste-actions { text-align: center; margin-inline: auto; justify-content: center; }
+    .poste .poste-notes, .poste .poste-etiquette { justify-items: center; text-align: center; }
+    .poste .poste-notes { margin-top: 16px; }   /* la ligne de l'exemple, sous le chant du plateau */
+}
+
+/* ── Grand écran : l'ordinateur au centre ; accroche à gauche, ligne de l'exemple à droite, boutons en bas à gauche ── */
+@media (min-width: 1000px) {
+    .poste {
+        --entete: 76px;
+        --h: min(calc(100svh - var(--entete)), 60vw);         /* hauteur de la scène */
+        --ecran: calc(var(--h) * 0.383);                      /* demi-largeur de l'écran */
+        --clavier: calc(var(--h) * 0.43);                     /* demi-largeur du clavier */
+        --cote: calc((50% - var(--ecran)) / 2);               /* milieu de chaque côté libre */
+        --large: min(20em, calc(50% - var(--ecran) - 32px));
+        --bas: min(18em, calc(2 * (50% - var(--clavier) - var(--cote) - 16px)));  /* boutons du bas, sans toucher le clavier */
+        --poste-comptoir: 63%;
+        --ombres:
+            radial-gradient(ellipse calc(var(--h) * 0.19) calc(var(--h) * 0.03) at 50% 71.5%, oklch(0.28 0.05 55 / 0.38), oklch(0.28 0.05 55 / 0) 72%),
+            radial-gradient(ellipse calc(var(--h) * 0.5) calc(var(--h) * 0.04) at 50% 90.8%, oklch(0.28 0.05 55 / 0.5), oklch(0.28 0.05 55 / 0) 72%);
+        padding: 0;
+    }
+    .poste::after { display: none; }
+    .poste .poste-grille { display: block; position: relative; max-width: none; min-height: 0; padding: 0; }
+    .poste-texte, .poste .poste-actions { display: contents; }
+    .poste .poste-ordinateur { margin: 0; position: relative; z-index: 0; }
+    .poste .poste-scene { aspect-ratio: auto; width: 100%; height: var(--h); max-height: none; }
+    .poste .poste-scene::before { left: -100vw; -webkit-mask-image: none; mask-image: none; }
+
+    /* les deux blocs de côté, en miroir, à hauteur d'écran */
+    .poste .poste-accroche,
+    .poste .poste-notes {
+        position: absolute; z-index: 2; margin: 0; padding: 0;
+        top: calc(var(--h) * 0.31); right: auto; bottom: auto;
+        width: var(--large); translate: -50% -50%;
+        text-align: center;
+    }
+    .poste .poste-accroche { left: var(--cote); max-width: var(--large); font-size: clamp(1rem, 0.62rem + 0.55vw, 1.25rem); line-height: 1.45; }
+    .poste .poste-notes { left: calc(100% - var(--cote)); display: block; white-space: normal; justify-items: center; }
+    .poste .poste-etiquette { display: block; margin: 0; justify-items: center; }
+    .poste .poste-nom {
+        display: block; text-wrap: balance; transform-origin: center;
+        font-size: clamp(1.75rem, 0.5rem + 2.1vw, 3.125rem); line-height: 1.18;
+    }
+    .poste .poste-teinte { display: block; margin-top: 0.8em; font-size: clamp(1.1875rem, 0.7rem + 0.7vw, 1.625rem); }
+    .poste .poste-legende { width: 100%; max-width: none; margin: 0.8em 0 0; padding-top: 0.8em; border-top: 1px solid var(--ligne-forte); font-size: clamp(1.1875rem, 0.7rem + 0.7vw, 1.625rem); }
+    .poste .poste-legende::before { content: none; }
+
+    /* en bas à gauche : les deux boutons l'un sous l'autre */
+    .poste .poste-actions .bouton {
+        position: absolute; z-index: 2; margin: 0; left: var(--cote);
+        top: calc(var(--h) * 0.73); translate: -50% -50%;
+        width: var(--bas); min-height: 56px; padding-inline: 0.8em;
+        display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap;
+    }
+    .poste .poste-actions .bouton:last-child { top: calc(var(--h) * 0.73 + 72px); }
+}
+@media (min-width: 1000px) and (max-width: 1219.98px) {
+    .poste { --entete: 124px; }                               /* le menu passe sur deux lignes */
+    .poste .poste-actions .bouton { white-space: normal; text-wrap: balance; line-height: 1.25; }
+}
+/* écrans moyens : le texte des boutons se réduit et passe sur deux lignes plutôt que de toucher les bords */
+@media (min-width: 1000px) and (max-width: 1379.98px) {
+    .poste .poste-actions .bouton { font-size: clamp(0.875rem, 0.35rem + 0.75vw, 1.0625rem); }
+}
+
+/* La main n'apparaît que sur l'écran (on le tient) ; le doigt sur les touches */
+.poste-est-3d.poste-est-3d .poste-scene { cursor: default; }
+.poste-est-3d.poste-est-3d .poste-scene.poste-sur-ecran { cursor: grab; }
+.poste-est-3d.poste-est-3d .poste-scene.poste-sur-touche { cursor: pointer; }
+.poste-est-3d.poste-est-3d .poste-scene.poste-saisie { cursor: grabbing; }
+
+/* Le logo du menu, un peu plus grand (il laisse la place au menu sur les écrans moyens) */
+.entete .logo img { width: clamp(134px, calc(134px + (100vw - 1220px) * 0.2), 200px); }
+@media (max-width: 1219.98px) { .entete .logo img { width: 176px; } }
+@media (max-width: 767.98px) { .entete .logo img { width: 156px; } }
+@media (max-width: 479.98px) { .entete .logo img { width: 142px; } }
