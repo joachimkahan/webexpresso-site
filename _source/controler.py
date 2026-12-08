@@ -32,12 +32,13 @@ import construire  # noqa: E402  (même dossier)
 
 PAGES_LEGALES = {"mentions-legales.html", "confidentialite.html", "conditions.html", "garanties.html", "accessibilite.html", "resilier.html", "retractation.html"}
 PROMESSE = "Vous gardez toujours votre site si vous arrêtez."
-LIGNE_500 = "Vous préférez l'espace pro dès le départ, sans abonnement ? Possible, sur demande : 500 €."
+LIGNE_500 = "Vous préférez l'espace pro dès le départ, sans abonnement ? Possible, sur demande : formule Autonome sans abonnement, 500 €, espace pro compris pendant 5 ans."
 # Version anglaise (pages de `en/`) : mêmes règles, phrases obligatoires traduites.
 PROMESSE_EN = "You always keep your website if you stop."
-LIGNE_500_EN = "Prefer the pro space from the start, with no subscription? Available on request: €500."
+LIGNE_500_EN = "Prefer the pro space from the start, with no subscription? Available on request: the Autonomous no-subscription plan, €500, pro space included for 5 years."
 # Montants de la fiche des offres (.agents/rules/offres-et-tarifs.md) et leurs calculs : 3 × 30 = 90, 3 × 50 = 150.
-MONTANTS = {0, 10, 15, 20, 30, 35, 50, 90, 150, 200, 250, 290, 400, 500}
+# Tarif normal après le 31 mars 2027 (CGV art. 5) : 300, 45, 435, 375, 75, 600, 750 ; 40 = indemnité légale de recouvrement (CGV art. 20).
+MONTANTS = {0, 10, 15, 20, 30, 35, 40, 45, 50, 75, 90, 150, 200, 250, 290, 300, 375, 400, 435, 500, 600, 750}
 # Mots que le visiteur ne doit lire nulle part, puis mots réservés à certaines pages.
 INTERDITS_PARTOUT = ("template", "socle", "responsive", "déployé", "déployer", "copie figée", "↗", "→", " — ", "✓", "★")
 RESERVES = {
