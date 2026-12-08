@@ -1,0 +1,76 @@
+/* ajouts-prix-lancement.css : page Formules et prix, prix de lancement jusqu'au 31 mars 2027.
+   Hausse annoncée, jamais de prix barré : le tarif du 1er avril 2027 n'a jamais été pratiqué (prix de référence fictif interdit). */
+
+/* Bandeau au-dessus des fiches : deux traits fins, le mot en italique, la date dans le tampon de la maison. */
+.lancement {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-bottom: clamp(36px, 4vw, 48px);
+    text-align: center;
+}
+.lancement::before,
+.lancement::after {
+    content: "";
+    flex: 1 1 32px;
+    max-width: 200px;
+    border-top: 1px solid var(--ligne-forte);
+}
+.lancement__mot {
+    font-family: var(--police-titre);
+    font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.8rem);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+}
+.lancement .tampon { background: var(--papier-blanc); font-size: 1rem; }
+@media (max-width: 560px) {
+    .lancement { flex-direction: column; gap: 8px; }
+    .lancement::before,
+    .lancement::after { display: none; }
+}
+
+/* Sous chaque prix : le prix du 1er avril 2027, plus discret, séparé par un trait fin. */
+.formule__ensuite {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid color-mix(in oklch, currentColor 24%, transparent);
+    font-size: var(--taille-petit);
+    line-height: 1.4;
+}
+.formule__ensuite span {
+    display: block;
+    margin-bottom: 1px;
+    color: var(--caramel-texte);
+    font-weight: 700;
+}
+.formule--choix .formule__ensuite span,
+#accompagnement .formule__ensuite span { color: var(--crema); }
+
+/* Sous les fiches : la promesse du prix acquis, centrée entre deux traits fins. */
+.formules__promesse {
+    max-width: 44em;
+    margin: clamp(30px, 3.5vw, 40px) auto 0;
+    padding: 18px 8px;
+    border-block: 1px solid var(--ligne-forte);
+    text-align: center;
+    color: var(--encre-douce);
+}
+.formules__promesse strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--encre);
+    font-family: var(--police-titre);
+    font-size: clamp(1.1rem, 1rem + 0.35vw, 1.25rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+}
+.formules__promesse + .formules__note { text-align: center; }
+
+/* « 1er » : l'exposant ne doit pas écarter les lignes. */
+.formule__ensuite sup,
+.formules__promesse sup { font-size: 0.68em; line-height: 0; vertical-align: 0.5em; }
