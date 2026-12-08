@@ -918,7 +918,8 @@ export function demarrer(poste, options) {
     const redim = new ResizeObserver(ajuster);
     /* ── Invite et défilement automatique (jamais en mouvement réduit) ── */
     const journal = [];             // contrôle d'atelier : ce qui s'est joué, dans l'ordre
-    const PAUSE_AUTO = 4000;   // un exemple toutes les 4 s, le premier 4 s après l'ouverture de la page
+    const PREMIER_AUTO = 7000;   // le premier changement, 7 s après l'ouverture de la page
+    const PAUSE_AUTO = 4000;     // puis un toutes les 4 s
     const FLECHES = new Set(['precedent', 'suivant', 'haut', 'bas']);
     let autoFini = reduit || capture || coupee, minuteur = 0, tourTeinte = false;   // tourTeinte : le prochain tour change la teinte
     function inviter() {
@@ -934,7 +935,7 @@ export function demarrer(poste, options) {
                 etat.tang = etat.vTang = 0;
             });
         }, 0);   // l'image d'attente le montrait déjà baissé : il se relève dès que la 3D est là
-        planifier(Math.max(1000, PAUSE_AUTO - performance.now()));
+        planifier(Math.max(1000, PREMIER_AUTO - performance.now()));
     }
     function arreterAuto() {
         autoFini = true;
