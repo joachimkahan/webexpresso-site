@@ -654,7 +654,7 @@
 /* Haut de l'accueil : « le poste de démonstration » (FR et EN). Styles préfixés poste-.
    Un ordinateur crème en 3D posé sur le comptoir ; ses touches font défiler, rapprocher et reteinter
    des hauts de page de démonstration. La 3D (js/poste-3d/, compactée dans poste.min.js) remplace l'image de secours
-   (assets/poste/secours.webp) au même cadrage. */
+   (assets/poste/secours-baisse.webp) au même cadrage. */
 
 .poste {
     --poste-debord: clamp(0px, 6vw, 120px);
