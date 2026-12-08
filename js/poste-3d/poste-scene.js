@@ -183,6 +183,8 @@ function texSigne(type, trait, creux, teintes) {
 /* ── La scène ── */
 export function demarrer(poste, options) {
     const capture = !!(options && options.capture);
+    // tasse seule, à la vraie taille de la scène et deux fois plus fine : la tasse de l'image d'attente (grand écran)
+    const captureTasse = capture && !!options.captureTasse;
     const zone = poste.querySelector('[data-poste-scene]');
     if (!zone || poste.dataset.posteLance) return null;
     poste.dataset.posteLance = '1';
@@ -207,7 +209,7 @@ export function demarrer(poste, options) {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.shadowMap.autoUpdate = false;
-    renderer.setPixelRatio(capture ? 1 : Math.min(window.devicePixelRatio || 1, auDoigt ? 1.5 : 2));
+    renderer.setPixelRatio(captureTasse ? 2 : capture ? 1 : Math.min(window.devicePixelRatio || 1, auDoigt ? 1.5 : 2));
     const canevas = renderer.domElement;
     canevas.setAttribute('aria-hidden', 'true');
     zone.appendChild(canevas);
@@ -600,7 +602,8 @@ export function demarrer(poste, options) {
     }
 
     /* ── État et boucle de rendu à la demande ── */
-    const etat = { lacet: 0, vLacet: 0, tang: (capture || reduit || coupee) ? 0 : BASCULE_ARRIVEE, vTang: 0, cibleLacet: 0, cibleTang: 0, saisie: null };
+    // capture comprise : l'image d'attente montre l'écran baissé, la 3D prend le relais sans saut
+    const etat = { lacet: 0, vLacet: 0, tang: (reduit || coupee) ? 0 : BASCULE_ARRIVEE, vTang: 0, cibleLacet: 0, cibleTang: 0, saisie: null };
     const anims = new Set();
     let visible = capture, ongletVisible = !document.hidden, boucle = false, fini = false, prete = false;
     let dernier = 0, ecranSale = true, invitee = capture || reduit || coupee;
@@ -891,7 +894,7 @@ export function demarrer(poste, options) {
         tasseCoin.position.set(ici.x - expresso.rayonSoucoupe * echelle * 0.12, 0, ici.z);   // anse et cuillère débordent à droite
     }
     function ajuster() {
-        const l = capture ? 1600 : zone.clientWidth, h = capture ? 1400 : zone.clientHeight;
+        const l = capture && !captureTasse ? 1600 : zone.clientWidth, h = capture && !captureTasse ? 1400 : zone.clientHeight;
         if (!l || !h) return;
         const grand = window.matchMedia('(min-width: 1000px)').matches;
         VISEE.x = grand ? VISEE_X_GRAND : 0;
@@ -903,8 +906,10 @@ export function demarrer(poste, options) {
         renderer.setSize(l, h, false);
         camera.aspect = l / h;
         camera.updateProjectionMatrix();
-        placerTasse(l, h, grand && !capture);
-        tasseCoin.visible = !capture;   // l'image de secours reste sans tasse : sa place dépend de la largeur
+        placerTasse(l, h, grand && (!capture || captureTasse));
+        // sur grand écran la place de la tasse dépend de la largeur : l'image d'attente la reçoit à part (secours-tasse.webp) ;
+        // en dessous de 1000 px la scène garde ses proportions et la tasse est dans l'image
+        tasseCoin.visible = !capture || captureTasse || !grand;
         if (!boucle && prete) rendre();
     }
     const redim = new ResizeObserver(ajuster);
@@ -924,7 +929,7 @@ export function demarrer(poste, options) {
                 tenu = false;
                 etat.tang = etat.vTang = 0;
             });
-        }, 350);
+        }, 0);   // l'image d'attente le montrait déjà baissé : il se relève dès que la 3D est là
         planifier();
     }
     function arreterAuto() {
@@ -1015,6 +1020,18 @@ export function demarrer(poste, options) {
     // la police de la page arrive parfois après la construction : on regrave les touches avec elle
     if (document.fonts) document.fonts.ready.then(() => { if (fini) return; graver(); if (prete && !boucle) rendre(); });
 
+    // cadre de la tasse à l'écran (px dans la scène : gauche, haut, droite, bas, puis largeur et hauteur de la scène) ;
+    // sert à caler la tasse de l'image d'attente (« secours-tasse » dans _source/ajouts-poste.css)
+    function cadreTasse() {
+        const b = new THREE.Box3().setFromObject(tasseCoin), r = canevas.getBoundingClientRect();
+        const xs = [], ys = [];
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+            const q = new THREE.Vector3(x, y, z).project(camera);
+            xs.push((q.x + 1) / 2 * r.width); ys.push((1 - q.y) / 2 * r.height);
+        }
+        return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), r.width, r.height];
+    }
+
     /* ── Première image ── */
     ajuster();
     placerCamera();
@@ -1026,8 +1043,10 @@ export function demarrer(poste, options) {
     }).then(() => {
         if (fini) return;
         prete = true;
+        if (captureTasse) scene.traverse((o) => { if (o.isMesh) { let p = o; while (p && p !== tasseCoin) p = p.parent; o.visible = !!p; } });
         rendre();
         if (capture) {
+            if (captureTasse) poste.dataset.posteTasse = JSON.stringify(cadreTasse());
             poste.classList.add('poste-est-3d');
             poste.dataset.posteCapture = canevas.toDataURL('image/webp', 0.86);
             return;
@@ -1068,6 +1087,7 @@ export function demarrer(poste, options) {
                 rendus: () => rendus,
                 journal: () => journal.slice(),
                 autoFini: () => autoFini,
+                tasse: cadreTasse,
             };
         }
         // les autres écrans se chargent ensuite, sans gêner la page

@@ -40,9 +40,10 @@
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="preload" href="../fonts/andika-normal-400-latin-2a5ba053.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/besley-normal-400-900-latin-ed397097.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../css/fonts.css?v=3e22a5be">
-    <link rel="stylesheet" href="../css/site.css?v=3e22a5be">
-    <link rel="stylesheet" href="../css/ajouts.css?v=3e22a5be">
+    <link rel="stylesheet" href="../css/fonts.css?v=8d08b5fa">
+    <link rel="stylesheet" href="../css/site.css?v=8d08b5fa">
+    <link rel="stylesheet" href="../css/ajouts.css?v=8d08b5fa">
+    <link rel="preload" href="../assets/poste/ecrans/webexpresso-en-maquette.webp" as="image">
 </head>
 
 <body class="page-accueil">
@@ -84,7 +85,11 @@
 
         <div class="poste-ordinateur" data-poste-ordinateur role="group" aria-label="Demonstration computer: examples of home page openings that WebExpresso can make" aria-describedby="poste-aide">
             <div class="poste-scene" data-poste-scene>
-                <img class="poste-secours" src="../assets/poste/secours-en.webp" width="1600" height="1400" alt="A cream-coloured computer and its keyboard. On screen, the WebExpresso page: “See your website before you pay for it.”" fetchpriority="high">
+                <picture>
+                    <source media="(max-width: 999.98px)" srcset="../assets/poste/secours-mobile-en.webp" width="1600" height="1400">
+                    <img class="poste-secours" src="../assets/poste/secours-en.webp" width="1600" height="1400" alt="A cream-coloured computer, its keyboard and a cup of espresso. On screen, the WebExpresso page: “See your website before you pay for it.”" fetchpriority="high">
+                </picture>
+                <img class="poste-secours-tasse" src="../assets/poste/secours-tasse.webp" width="695" height="436" alt="">
             </div>
             <div class="poste-notes">
                 <p class="poste-etiquette" aria-live="polite" aria-atomic="true"><span class="poste-nom" data-poste-nom>WebExpresso, your website before you pay for it</span> <span class="poste-teinte" data-poste-teinte>original colours</span></p>
@@ -386,7 +391,7 @@
         </div>
     </footer>
 
-    <script src="../js/site.js?v=3e22a5be" defer></script>
+    <script src="../js/site.js?v=8d08b5fa" defer></script>
 </body>
 
 </html>

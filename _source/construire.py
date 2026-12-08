@@ -164,7 +164,11 @@ def construire() -> dict[str, str]:
             meta, contenu = lire_page(fichier)
             titre = meta["titre"] if meta.get("titre-seul") == "oui" else f"{meta['titre']} | WebExpresso"
             autre = vers_autre + (fichier.name if fichier.name in noms[autre_langue] and fichier.name != "index.html" else "")
-            html = gabarit.replace("{{ajouts}}", lien_ajouts).replace("{{contenu}}", inclure(contenu, langue))
+            ajouts_page = lien_ajouts
+            if "data-poste-ordinateur" in contenu:   # accueil : la première image de l'écran 3D part avec la page
+                ecran = "webexpresso-en-maquette" if langue == "en" else "webexpresso-maquette"
+                ajouts_page += f'    <link rel="preload" href="{{{{racine}}}}assets/poste/ecrans/{ecran}.webp" as="image">\n'
+            html = gabarit.replace("{{ajouts}}", ajouts_page).replace("{{contenu}}", inclure(contenu, langue))
             html = re.sub(r"\{\{courant:([a-z-]+)\}\}", lambda m: ' aria-current="page"' if m.group(1) == meta.get("menu") else "", html)
             robots = "noindex, follow" if meta.get("robots") == "noindex" else "index, follow"
             paire = adresse(publies[autre_langue], fichier.name) if fichier.name in noms[autre_langue] else None

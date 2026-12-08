@@ -7,7 +7,7 @@ import * as THREE from '../vendor/three/three.module.js';
 
 /* ── Réglages de la variante (seul bloc qui change entre v2 et v3) ── */
 const CFG = {
-    segments: 192,
+    segments: 120,   // 192 au départ : invisible à la taille affichée, et la tasse arrivait plus tard
     // couleurs : lues sur la page quand c'est possible, sinon valeurs par défaut (sRGB 0-255)
     couleurs(j, melange) {
         const espresso = melange(j('--email-espresso', '#3a2418'), [78, 48, 32], 0.36);
@@ -128,7 +128,7 @@ function hauteurDessus(profil, r) {
 
 /* ── Relief d'émail « peau d'orange » très fin, périodique (normal map 1024) ── */
 function textureNormalEmail() {
-    const L = 1024, H = 512;
+    const L = 512, H = 256;   // la tasse fait ~250 px à l'écran : plus fin ne se voit pas et retardait son arrivée
     const h = new Float32Array(L * H);
     for (let y = 0; y < H; y++) {
         for (let x = 0; x < L; x++) {
@@ -140,7 +140,7 @@ function textureNormalEmail() {
     const c = toile(L, H);
     const ctx = c.getContext('2d');
     const img = ctx.createImageData(L, H);
-    const force = 2.6;
+    const force = 1.3;   // moitié de 2.6 : la pente se mesure entre points deux fois plus espacés
     for (let y = 0; y < H; y++) {
         for (let x = 0; x < L; x++) {
             const g = h[y * L + ((x + L - 1) % L)], d = h[y * L + ((x + 1) % L)];
@@ -214,7 +214,9 @@ function rampe(v) {
     return RAMPE[RAMPE.length - 1][1];
 }
 function materiauCremaExpresso(disposables) {
-    const T = 2048, B = 1024, m = T / 2;
+    // crème dessinée en 1024 et fond calculé point par point en 512 (2048 et 1024 retardaient la tasse ; à ~70 px à l'écran rien ne change) ;
+    // ech garde aux bulles leur taille d'origine
+    const T = 1024, B = 512, m = T / 2, ech = T / 2048;
     const alea = hasard(42);
     const fond = toile(B, B);
     const fctx = fond.getContext('2d');
@@ -253,7 +255,7 @@ function materiauCremaExpresso(disposables) {
         const a = alea() * Math.PI * 2;
         const r = Math.sqrt(alea()) * m * 0.97;
         const bord = lisse(0.55, 1, r / m);
-        const rayon = 0.7 + Math.pow(alea(), 2.6) * (2.8 + bord * 4.2);
+        const rayon = (0.7 + Math.pow(alea(), 2.6) * (2.8 + bord * 4.2)) * ech;
         if (alea() > 0.35 + bord * 0.65) continue;
         const x = m + Math.cos(a) * r, y = m + Math.sin(a) * r;
         ctx.fillStyle = rgba(noir, 0.16 + alea() * 0.1);
@@ -268,7 +270,7 @@ function materiauCremaExpresso(disposables) {
         ctx.beginPath();
         ctx.arc(x, y, rayon, 0, Math.PI * 2);
         ctx.fill();
-        if (rayon > 2.2) {
+        if (rayon > 2.2 * ech) {
             ctx.fillStyle = rgba([255, 244, 220], 0.55);
             ctx.beginPath();
             ctx.arc(x - rayon * 0.35, y - rayon * 0.4, rayon * 0.2, 0, Math.PI * 2);
@@ -280,10 +282,10 @@ function materiauCremaExpresso(disposables) {
         const a = alea() * Math.PI * 2;
         const r = m * (0.9 + alea() * 0.07);
         const x = m + Math.cos(a) * r, y = m + Math.sin(a) * r;
-        const rayon = 3.5 + alea() * 6;
+        const rayon = (3.5 + alea() * 6) * ech;
         ctx.fillStyle = rgba(noir, 0.22);
         ctx.beginPath();
-        ctx.arc(x + 2, y + 2.5, rayon, 0, Math.PI * 2);
+        ctx.arc(x + 2 * ech, y + 2.5 * ech, rayon, 0, Math.PI * 2);
         ctx.fill();
         const g = ctx.createRadialGradient(x - rayon * 0.25, y - rayon * 0.3, 0, x, y, rayon);
         g.addColorStop(0, rgba([236, 184, 112], 0.3));

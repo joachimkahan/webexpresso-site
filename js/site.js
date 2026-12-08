@@ -146,8 +146,8 @@
         }
     }
 
-    // Poste de démonstration en 3D (haut de l'accueil) : une fois la page chargée et au repos, son fichier est téléchargé
-    // d'avance, puis lancé dès que le poste est à moins de 1200 px de l'écran (tout de suite s'il est en haut).
+    // Poste de démonstration en 3D (haut de l'accueil) : visible à l'ouverture, il est lancé tout de suite ; plus bas, son
+    // fichier est téléchargé d'avance une fois la page au repos, puis lancé dès que le poste est à moins de 1200 px de l'écran.
     // Le module vérifie lui-même WebGL ; sans ce script, sans module, sans WebGL ou sur un appareil modeste, l'image de secours reste.
     var postes = document.querySelectorAll('[data-poste-ordinateur]');
     var capturePoste = /[?&]poste-capture\b/.test(location.search);   // mode d'atelier : produit l'image de secours
@@ -175,7 +175,9 @@
             if (window.requestIdleCallback) window.requestIdleCallback(preparerPoste, { timeout: 900 });
             else window.setTimeout(preparerPoste, 120);
         };
-        if (document.readyState === 'complete') posteAuRepos();
+        // Poste en haut de l'écran à l'ouverture : lancé tout de suite, pour arriver avec le reste de la page.
+        if (postes[0].getBoundingClientRect().top < window.innerHeight) lancerPoste();
+        else if (document.readyState === 'complete') posteAuRepos();
         else window.addEventListener('load', posteAuRepos);
     }
 

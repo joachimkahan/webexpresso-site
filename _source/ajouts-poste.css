@@ -414,3 +414,25 @@
 @media (max-width: 1219.98px) { .entete .logo img { width: 176px; } }
 @media (max-width: 767.98px) { .entete .logo img { width: 156px; } }
 @media (max-width: 479.98px) { .entete .logo img { width: 142px; } }
+
+/* Image d'attente (avant la 3D) : l'écran y est déjà baissé et la tasse déjà posée, pour que la 3D prenne le relais
+   sans que rien n'apparaisse. Sous 1000 px la tasse est dans l'image (secours-mobile.webp). Dès 1000 px sa place
+   dépend de la largeur : elle est posée à part (secours-tasse.webp), aux mesures de placerTasse() (poste-scene.js),
+   relevées à onze tailles de fenêtre ; --s = hauteur du cadre de la tasse dans la 3D. À refaire si la tasse bouge. */
+.poste-secours-tasse { display: none; }
+@media (min-width: 1000px) {
+    @supports (height: 1cqh) {
+        .poste .poste-scene { container-type: size; }
+        .poste-secours-tasse {
+            --s: min(39.55cqh, 2.023 * (25cqw - 23.85cqh - 14px));
+            display: block;
+            position: absolute;
+            left: calc(75cqw + 19.15cqh - 0.4954 * var(--s));
+            top: calc(84.5cqh - 0.4909 * var(--s));
+            height: calc(0.6866 * var(--s));
+            width: auto;
+            pointer-events: none;
+        }
+        .poste-est-3d .poste-secours-tasse { opacity: 0; }
+    }
+}
