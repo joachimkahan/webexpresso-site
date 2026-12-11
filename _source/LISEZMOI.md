@@ -255,3 +255,7 @@ Deux traits, en CSS seul (`animation-timeline: view()`), sans rien sur les navig
 - **Jamais d'ombre animée directement** : l'ombre profonde est une couche à part (`::after`) dont seule l'opacité change.
 - **Rien ne reste figé sur téléphone** : sans souris, aucun état « survolé » ne doit persister ; d'où `hover: hover` et `pointer: fine`. Un état de focus au clavier a toujours son équivalent (`:focus-visible`, `:has(… :focus-visible)`).
 - **Un objet qu'on ne fait que lire ne doit pas faire croire qu'il est cliquable** : pas de curseur main, pas de soulignement, pas de couleur de lien. Une fiche ou un ticket peut se soulever ; une capture d'exemple ne bouge que si c'est un lien.
+
+## Menu sur téléphone
+
+Sous 820 px, aucune page ne doit rester hors de l'écran : `button.menu-bouton` ouvre la liste des pages (`nav.menu`, avec le lien de langue `li.menu__langue`) sur un voile. Script `js/menu.js`, chargé juste après l'en-tête (il pose `html.menu-tiroir`, et `.entete--ouvert` à l'ouverture) ; sans script, les pages passent à la ligne. Styles : fin de la section 5 de `css/site.css`. Une page ajoutée au menu s'ajoute aux deux gabarits ; vérifier alors qu'à 820 px la ligne du menu tient encore.

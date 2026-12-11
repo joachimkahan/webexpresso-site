@@ -149,7 +149,7 @@ def construire() -> dict[str, str]:
         raise SystemExit("ERREUR : tasse 3D modifiée : lancer d'abord py -3 -B _source/compacter_tasse.py")
     if not poste_a_jour():
         raise SystemExit("ERREUR : poste 3D modifié : lancer d'abord py -3 -B _source/compacter_poste.py")
-    version = empreinte(TASSE, POSTE, SITE / "css" / "site.css", SITE / "css" / "fonts.css", SITE / "js" / "site.js", *sorted(SOURCE.glob("ajouts-*.css")))
+    version = empreinte(TASSE, POSTE, SITE / "css" / "site.css", SITE / "css" / "fonts.css", SITE / "js" / "site.js", SITE / "js" / "menu.js", *sorted(SOURCE.glob("ajouts-*.css")))
     noms = {langue: {f.name for f in (SOURCE / dossier).glob("*.html")} for langue, dossier, *_ in LANGUES}
     lien_ajouts = LIEN_AJOUTS if any(SOURCE.glob("ajouts-*.css")) else ""
     pages, plan = {}, []

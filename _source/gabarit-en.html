@@ -30,7 +30,12 @@
                 <img src="{{racine}}assets/logo-webexpresso.webp" alt="WebExpresso" width="186" height="30">
             </a>
 
-            <nav class="menu" aria-label="Main menu">
+            <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-principal">
+                <span class="menu-bouton__traits" aria-hidden="true"></span>
+                <span class="menu-bouton__mot" data-ferme="Close">Menu</span>
+            </button>
+
+            <nav class="menu" id="menu-principal" aria-label="Main menu">
                 <ul>
                     <li><a href="./"{{courant:accueil}}>Home</a></li>
                     <li><a href="formules.html"{{courant:formules}}>Plans and prices</a></li>
@@ -38,6 +43,7 @@
                     <li><a href="comment-ca-se-passe.html"{{courant:deroule}}>Our process</a></li>
                     <li><a href="qui-sommes-nous.html"{{courant:equipe}}>About us</a></li>
                     <li><a href="questions.html"{{courant:questions}}>Questions</a></li>
+                    <li class="menu__langue"><a href="{{autre}}" lang="fr" hreflang="fr">Français</a></li>
                 </ul>
             </nav>
 
@@ -45,6 +51,7 @@
             <a class="bouton bouton--petit entete__action" href="{{racine}}questionnaire/en/index.html">Get started</a>
         </div>
     </header>
+    <script src="{{racine}}js/menu.js?v={{version}}"></script>
 
     <main id="contenu">
 {{contenu}}

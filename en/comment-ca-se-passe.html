@@ -29,9 +29,9 @@
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="preload" href="../fonts/andika-normal-400-latin-2a5ba053.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/besley-normal-400-900-latin-ed397097.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../css/fonts.css?v=d053e62b">
-    <link rel="stylesheet" href="../css/site.css?v=d053e62b">
-    <link rel="stylesheet" href="../css/ajouts.css?v=d053e62b">
+    <link rel="stylesheet" href="../css/fonts.css?v=ed9786ae">
+    <link rel="stylesheet" href="../css/site.css?v=ed9786ae">
+    <link rel="stylesheet" href="../css/ajouts.css?v=ed9786ae">
 </head>
 
 <body class="page-deroule">
@@ -43,7 +43,12 @@
                 <img src="../assets/logo-webexpresso.webp" alt="WebExpresso" width="186" height="30">
             </a>
 
-            <nav class="menu" aria-label="Main menu">
+            <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-principal">
+                <span class="menu-bouton__traits" aria-hidden="true"></span>
+                <span class="menu-bouton__mot" data-ferme="Close">Menu</span>
+            </button>
+
+            <nav class="menu" id="menu-principal" aria-label="Main menu">
                 <ul>
                     <li><a href="./">Home</a></li>
                     <li><a href="formules.html">Plans and prices</a></li>
@@ -51,6 +56,7 @@
                     <li><a href="comment-ca-se-passe.html" aria-current="page">Our process</a></li>
                     <li><a href="qui-sommes-nous.html">About us</a></li>
                     <li><a href="questions.html">Questions</a></li>
+                    <li class="menu__langue"><a href="../comment-ca-se-passe.html" lang="fr" hreflang="fr">Français</a></li>
                 </ul>
             </nav>
 
@@ -58,6 +64,7 @@
             <a class="bouton bouton--petit entete__action" href="../questionnaire/en/index.html">Get started</a>
         </div>
     </header>
+    <script src="../js/menu.js?v=ed9786ae"></script>
 
     <main id="contenu">
 <section class="page-haut page-haut--planche">
@@ -338,7 +345,7 @@
         </div>
     </footer>
 
-    <script src="../js/site.js?v=d053e62b" defer></script>
+    <script src="../js/site.js?v=ed9786ae" defer></script>
 </body>
 
 </html>

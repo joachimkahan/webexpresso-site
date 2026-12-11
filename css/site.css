@@ -478,6 +478,123 @@ a {
     .entete__action { padding-inline: 0.85em; }
 }
 
+/* Téléphone : aucune page hors de l'écran. Le bouton « Menu » ouvre la liste (js/menu.js pose html.menu-tiroir) ;
+   sans script, les six pages passent à la ligne. */
+.menu-bouton, .menu__langue { display: none; }
+@media (max-width: 819.98px) {
+    html:not(.menu-tiroir) .entete { position: static; }
+    html:not(.menu-tiroir) .menu { overflow: visible; }
+    html:not(.menu-tiroir) .menu ul { flex-wrap: wrap; justify-content: center; border-radius: 22px; }
+
+    html.menu-tiroir { scroll-padding-top: 76px; }
+    .menu-tiroir .entete__dans { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 6px; }
+    .menu-tiroir .logo { min-width: 0; }
+    .menu-tiroir .logo img { max-width: 100%; height: auto; }
+    .menu-tiroir .langue { display: none; }
+    .menu-tiroir .entete__action { grid-column: 2; }
+    .menu-tiroir .menu-bouton {
+        grid-column: 3;
+        grid-row: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-width: 102px;
+        min-height: 44px;
+        padding: 0 11px;
+        font: inherit;
+        font-size: var(--taille-petit);
+        font-weight: 700;
+        color: var(--encre);
+        background: var(--papier-blanc);
+        border: 1px solid oklch(0.245 0.022 58 / 0.2);
+        border-radius: 999px;
+        box-shadow: 0 6px 16px -8px oklch(0.245 0.022 58 / 0.28);
+        cursor: pointer;
+        pointer-events: auto;
+    }
+    .menu-tiroir .menu-bouton:active { translate: 0 1px; }
+    .menu-bouton__traits { width: 15px; height: 8px; border-block: 2px solid currentColor; }
+
+    .menu-tiroir .menu {
+        position: absolute;
+        top: 100%;
+        left: var(--gouttiere);
+        right: var(--gouttiere);
+        margin: 4px 0 0;
+        padding: 0;
+        max-height: calc(100vh - 96px);
+        max-height: calc(100dvh - 96px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--papier-blanc);
+        border-radius: 20px;
+        box-shadow: 0 22px 50px -18px oklch(0.245 0.022 58 / 0.55);
+        text-align: left;
+        transform: none;
+        opacity: 0;
+        visibility: hidden;
+        translate: 0 -10px;
+        transition: opacity 0.2s var(--ease-out), translate 0.2s var(--ease-out), visibility 0.2s;
+    }
+    .menu-tiroir .menu ul { display: block; padding: 6px 18px; background: none; border: 0; box-shadow: none; }
+    .menu-tiroir .menu ul::before { display: none; }
+    .menu-tiroir .menu__langue { display: list-item; }
+    .menu-tiroir .menu li + li { border-top: 1px solid oklch(0.245 0.022 58 / 0.11); }
+    .menu-tiroir .menu a {
+        display: flex;
+        justify-content: space-between;
+        min-height: 52px;
+        padding: 0;
+        border-radius: 0;
+        font-size: 1.1rem;
+    }
+    .menu-tiroir .menu__langue a { color: var(--encre-douce); font-size: var(--taille-petit); }
+    .menu-tiroir .menu a[aria-current="page"] { background: none; color: var(--bleu); box-shadow: none; }
+    .menu-tiroir .menu a[aria-current="page"]::after {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    /* Voile sur la page ; un appui dessus referme. */
+    .menu-tiroir .entete::after {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: 100vh;
+        height: 100lvh;
+        z-index: -2;
+        background: oklch(0.245 0.022 58 / 0.38);
+        touch-action: none;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s var(--ease-out), visibility 0.2s;
+    }
+
+    .menu-tiroir .entete--ouvert { pointer-events: auto; }
+    .menu-tiroir .entete--ouvert::before { opacity: 1; }
+    .menu-tiroir .entete--ouvert::after { opacity: 1; visibility: visible; pointer-events: auto; }
+    .menu-tiroir .entete--ouvert .logo,
+    .menu-tiroir .entete--ouvert .entete__action { opacity: 1; transform: none; pointer-events: auto; }
+    .menu-tiroir .entete--ouvert .menu { opacity: 1; visibility: visible; translate: none; }
+}
+/* Petits téléphones : la place revient au logo. */
+@media (max-width: 379.98px) {
+    .menu-bouton__traits { display: none; }
+    .menu-tiroir .menu-bouton { min-width: 76px; padding: 0 10px; }
+    .menu-tiroir .entete__action { padding-inline: 0.7em; }
+}
+@media (max-width: 339.98px) {
+    .menu-tiroir .menu-bouton { min-width: 66px; padding: 0 7px; font-size: 0.85rem; }
+    .menu-tiroir .entete__action { padding-inline: 0.55em; font-size: 0.85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .menu-tiroir .menu, .menu-tiroir .entete::after { transition: none; }
+}
+
 /* ───────────── 6. Haut de page de l'accueil ───────────── */
 .accueil-haut {
     padding-block: clamp(28px, 5vw, 72px) clamp(56px, 8vw, 112px);
