@@ -353,11 +353,22 @@
         --ombres:
             radial-gradient(ellipse 19% 2.6% at 50% 80%, oklch(0.28 0.05 55 / 0.36), oklch(0.28 0.05 55 / 0) 72%),
             radial-gradient(ellipse 52% 3.4% at 50% 96%, oklch(0.28 0.05 55 / 0.5), oklch(0.28 0.05 55 / 0) 72%);
-        padding-top: 0;
+        padding-block: 0;
+        /* le haut de page remplit tout l'écran, même quand la barre du navigateur se replie : la section suivante
+           n'apparaît qu'en faisant défiler (56 px = l'en-tête, 58 px, moins 2 px de marge) */
+        min-height: calc(100vh - 56px);
+        min-height: calc(100lvh - 56px);
     }
-    .poste .poste-ordinateur { margin-top: 0; }
+    /* le contenu tient dans l'écran visible à l'arrivée (svh) ; la hauteur en trop se répartit à parts égales
+       au-dessus de l'ordinateur, avant la phrase, avant le bouton et sous lui */
+    .poste .poste-grille {
+        display: flex; flex-direction: column; padding-bottom: 12px;
+        min-height: calc(100vh - 56px);
+        min-height: calc(100svh - 56px);
+    }
+    .poste .poste-ordinateur { margin-top: auto; }
     .poste .poste-scene { aspect-ratio: 0.92; }
-    .poste .poste-accroche { margin-top: 10px; line-height: 1.2; }
+    .poste .poste-accroche { margin-top: auto; padding-top: 10px; line-height: 1.2; }
     .poste .poste-grand { font-size: clamp(1.25rem, 5.6vw, 1.5rem); line-height: 1.18; }
     .poste .poste-suite,
     .poste .poste-prix,
@@ -365,7 +376,7 @@
         position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
         overflow: hidden; clip-path: inset(50%); white-space: nowrap;
     }
-    .poste .poste-actions { margin-top: 10px; }
+    .poste .poste-actions { margin-top: auto; margin-bottom: auto; padding-top: 10px; }
     .poste .poste-actions .bouton:first-child { display: none; }   /* « Commencer » reste dans l'en-tête */
 }
 
