@@ -37,15 +37,13 @@ const VISEE = new THREE.Vector3(0, 0.76, 0.06);
 const VISEE_X_GRAND = 0;         // poste exactement au centre
 const ECRAN_L = 1024, ECRAN_H = 640;
 // Téléphone : l'écran remplit presque toute la largeur et la scène descend aussi bas que l'écran le permet
-// (ajouts-poste.css). Le cadrage se règle sur la LARGEUR et reste calé en haut : une scène plus haute montre
-// seulement plus de plateau vers le bas.
+// (ajouts-poste.css). Un seul cadrage, réglé sur la LARGEUR et calé en haut : une scène plus haute montre
+// seulement plus de plateau sous le clavier.
 const TELEPHONE = '(max-width: 639.98px)';
-const TELEPHONE_HAUT = '(max-width: 639.98px) and (max-aspect-ratio: 6/11) and (min-height: 700px)';   // même condition dans le CSS et le HTML
 const FORMAT_TELEPHONE = 0.92;    // largeur / hauteur du plein cadre de la caméra
-const FORMAT_IMAGE_TEL = 0.625;   // image d'attente : aussi haute que la plus haute scène (160vw), rognée par le bas
-// écran haut : le bureau est vu un peu plus du dessus, le clavier avance et la tasse aussi
-const CADRE_BAS = { distance: 4.79, visee: 0.84, elevation: 0.30, clavierZ: 0.02, echelle: 1.13, tasseZ: -0.52 };
-const CADRE_HAUT = { distance: 4.85, visee: 0.893, elevation: 0.44, clavierZ: 0.5, echelle: 1.08, tasseZ: -0.25 };
+const FORMAT_IMAGE_TEL = 0.625;   // image d'attente : plus haute que toute scène, rognée par le bas
+// le bureau vu un peu plus du dessus, clavier avancé (loin du pied de l'écran), tasse un peu devant
+const CADRE_TEL = { distance: 4.85, visee: 0.853, elevation: 0.42, clavierZ: 0.38, echelle: 1.096, tasseZ: -0.25 };
 
 const lisse = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const sortir = (t) => 1 - Math.pow(1 - t, 3);
@@ -635,7 +633,7 @@ export function demarrer(poste, options) {
         }
     }
 
-    let elevation = ELEVATION, cadreTel = null, largeurCadre = 0;
+    let elevation = ELEVATION, cadreTel = null;
     function placerCamera() {
         const el = elevation;
         camera.position.set(VISEE.x, VISEE.y + Math.sin(el) * DISTANCE, VISEE.z + Math.cos(el) * DISTANCE);
@@ -915,17 +913,7 @@ export function demarrer(poste, options) {
         const l = capture && !captureTasse ? 1600 : zone.clientWidth, h = capture && !captureTasse ? hCapture : zone.clientHeight;
         if (!l || !h) return;
         VISEE.x = grand ? VISEE_X_GRAND : 0;
-        // le cadrage du téléphone est choisi à l'ouverture et quand la largeur change : la barre du navigateur
-        // qui se replie pendant le défilement ne fait rien bouger
-        const largeur = zone.clientWidth;
-        const section = zone.closest('.poste');   // le CSS suit le choix fait ici (data-cadre)
-        if (!tel) { cadreTel = null; largeurCadre = 0; delete section.dataset.cadre; }
-        else if (largeur !== largeurCadre) {
-            largeurCadre = largeur;
-            const haut = window.matchMedia(TELEPHONE_HAUT).matches;
-            cadreTel = haut ? CADRE_HAUT : CADRE_BAS;
-            section.dataset.cadre = haut ? 'haut' : 'bas';
-        }
+        cadreTel = tel ? CADRE_TEL : null;
         const c = cadreTel;
         DISTANCE = grand ? 5.65 : c ? c.distance : 5.1;   // dès 1000 px, écran et clavier réduits de 10 %
         VISEE.y = grand ? 0.72 : c ? c.visee : 0.76;
