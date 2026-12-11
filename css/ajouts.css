@@ -996,7 +996,7 @@
     .poste .poste-notes { margin-top: 16px; }   /* la ligne de l'exemple, sous le chant du plateau */
 }
 
-/* ── Téléphone : l'ordinateur est la pièce maîtresse. Écran presque bord à bord, une seule phrase, deux boutons.
+/* ── Téléphone : l'ordinateur est la pièce maîtresse. Écran presque bord à bord, une seule phrase, un seul bouton.
    Les autres textes restent lus par les moteurs de recherche et les lecteurs d'écran. Cadrage : TELEPHONE dans poste-scene.js ;
    les repères en % ci-dessous suivent ce cadrage. */
 @media (max-width: 639.98px) {
@@ -1010,7 +1010,7 @@
     }
     .poste .poste-ordinateur { margin-top: 0; }
     .poste .poste-scene { aspect-ratio: 0.92; }
-    .poste .poste-accroche { margin-top: 2px; line-height: 1.2; }
+    .poste .poste-accroche { margin-top: 10px; line-height: 1.2; }
     .poste .poste-grand { font-size: clamp(1.25rem, 5.6vw, 1.5rem); line-height: 1.18; }
     .poste .poste-suite,
     .poste .poste-prix,
@@ -1018,8 +1018,8 @@
         position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
         overflow: hidden; clip-path: inset(50%); white-space: nowrap;
     }
-    .poste .poste-actions { margin-top: 2px; gap: 8px; }
-    .poste .poste-actions .bouton { min-height: 46px; padding-block: 0.45em; }
+    .poste .poste-actions { margin-top: 10px; }
+    .poste .poste-actions .bouton:first-child { display: none; }   /* « Commencer » reste dans l'en-tête */
 }
 
 /* ── Grand écran : l'ordinateur au centre ; accroche à gauche, ligne de l'exemple à droite, boutons en bas à gauche ── */
