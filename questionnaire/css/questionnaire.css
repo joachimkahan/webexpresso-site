@@ -622,6 +622,12 @@ textarea[aria-invalid="true"] { border-color: var(--erreur); box-shadow: inset 0
 .champ-depot.depot-pret .depot-sans-js { display: none; }
 .depot-sans-js { color: var(--texte-doux); font-size: 0.9375rem; }
 
+/* Zone d'ajout sous une question : un trait à gauche la rattache à la réponse, sans cadre dans le cadre. */
+.depot-js-seul:not(.depot-pret) { display: none; }
+.depot-question { margin-top: 0.875rem; padding-left: 0.875rem; border-left: 3px solid var(--ligne); }
+.depot-invite { margin: 0 0 0.5rem; font-size: 0.9375rem; color: var(--texte-doux); }
+.depot-question .depot-liste:empty { display: none; }
+
 .depot-choix {
     position: absolute;
     width: 1px;

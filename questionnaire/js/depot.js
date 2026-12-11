@@ -3,6 +3,8 @@
 // Chaque fichier part dès qu'il est choisi, par morceaux de 8 Mo : une coupure réseau reprend où elle s'était arrêtée, et un fichier
 // interrompu (page fermée) reprend s'il est choisi de nouveau dans les 7 jours. Les règles du stockage n'autorisent que l'ajout :
 // ni lecture, ni liste, ni remplacement. La liste reçue, avec le numéro de dossier, part avec le questionnaire (champ caché).
+// Plusieurs zones, un seul dossier : celle de la dernière étape (fichiers annexes) et une par question qui appelle des images
+// (data-depot-zone). Le nom d'un fichier ajouté sous une question commence par le nom de sa zone.
 import TEXTES from './textes.js';
 
 const zone = document.querySelector('[data-depot]');
@@ -107,6 +109,9 @@ function demarrer() {
   const api = `https://firebasestorage.googleapis.com/v0/b/${bucket}/o`;
   const choix = zone.querySelector('.depot-choix');
   const liste = zone.querySelector('.depot-liste');
+  const zones = [...form.querySelectorAll('[data-depot-zone]')];
+  const listes = new Map(zones.map((z) => [z.dataset.depotZone, z.querySelector('.depot-liste')]));
+  const listeDe = (nom) => listes.get(nom) || liste; // zone disparue d'une version à l'autre : le fichier reste visible à la fin
   const etat = zone.querySelector('.depot-etat');
   const cache = zone.querySelector('input[type="hidden"]');
   const avis = document.createElement('p');
@@ -147,7 +152,13 @@ function demarrer() {
     }
     const total = ok.reduce((s, f) => s + f.taille, 0);
     const lignesTexte = [`Dossier n° ${dossier.id} : ${ok.length} fichier(s) reçu(s), ${(total / 1e6).toFixed(1).replace('.', ',')} Mo`];
-    for (const f of ok) lignesTexte.push(`- ${f.nom} (${(f.taille / 1e6).toFixed(1).replace('.', ',')} Mo)`);
+    const detail = (f) => `- ${f.nom} (${(f.taille / 1e6).toFixed(1).replace('.', ',')} Mo)`;
+    for (const z of zones) {
+      const deZone = ok.filter((f) => f.zone === z.dataset.depotZone);
+      if (deZone.length) lignesTexte.push(`[${z.dataset.titre}]`, ...deZone.map(detail));
+    }
+    const annexes = ok.filter((f) => !listes.has(f.zone));
+    if (annexes.length) lignesTexte.push('[Autres fichiers]', ...annexes.map(detail));
     if (ko.length) lignesTexte.push(`Non reçus : ${ko.map((f) => f.original).join(', ')}`);
     cache.value = lignesTexte.join('\n');
   }
@@ -166,7 +177,7 @@ function demarrer() {
         + '<progress max="100" value="0"></progress>';
       li.querySelector('.depot-nom').textContent = f.original;
       lignes.set(f.cle, li);
-      liste.append(li);
+      listeDe(f.zone).append(li);
     }
     li.dataset.etat = f.etat;
     li.querySelector('.depot-taille').textContent = taille(f.taille);
@@ -187,7 +198,7 @@ function demarrer() {
       li.querySelector('.depot-nom').textContent = r.original;
       li.querySelector('.depot-statut').textContent = t(r.message);
       lignes.set(r.cle, li);
-      liste.append(li);
+      listeDe(r.zone).append(li);
     }
     const n = dossier.fichiers.length;
     etat.textContent = n ? t('depot_bilan').replace('{n}', String(recus().length)).replace('{total}', String(n)) : '';
@@ -300,13 +311,13 @@ function demarrer() {
     }
   }
 
-  function ajouter(fichiers) {
+  function ajouter(fichiers, nomZone = '') {
     for (const fichier of fichiers) {
       const cle = cleDe(fichier);
       const connu = dossier.fichiers.find((f) => f.cle === cle);
       if (connu) {
         if (connu.etat === 'recu') {
-          refus.push({ cle: `${cle}|deja|${Date.now()}`, original: fichier.name, message: 'depot_deja' });
+          refus.push({ cle: `${cle}|deja|${Date.now()}`, original: fichier.name, message: 'depot_deja', zone: nomZone });
           continue;
         }
         fichiersLocaux.set(cle, fichier); // fichier interrompu ou en échec, choisi de nouveau : il reprend
@@ -317,11 +328,12 @@ function demarrer() {
       const message = !type ? 'depot_format' : fichier.size > maxOctets ? 'depot_trop_lourd'
         : !fichier.size ? 'depot_format' : dossier.fichiers.length >= maxFichiers ? 'depot_trop_nombreux' : '';
       if (message) {
-        refus.push({ cle: `${cle}|refus|${Date.now()}`, original: fichier.name, message });
+        refus.push({ cle: `${cle}|refus|${Date.now()}`, original: fichier.name, message, zone: nomZone });
         continue;
       }
       fichiersLocaux.set(cle, fichier);
-      dossier.fichiers.push({ cle, original: fichier.name, nom: nomPropre(fichier.name, dossier.fichiers.length + 1),
+      const nom = nomPropre(fichier.name, dossier.fichiers.length + 1);
+      dossier.fichiers.push({ cle, original: fichier.name, nom: nomZone ? `${nomZone}_${nom}` : nom, zone: nomZone,
         taille: fichier.size, type, etat: 'attente', url: '', envoye: 0 });
     }
     dossier.t = Date.now();
@@ -334,6 +346,13 @@ function demarrer() {
     ajouter([...choix.files]);
     choix.value = '';
   });
+  for (const z of zones) {
+    const champ = z.querySelector('.depot-choix');
+    champ.addEventListener('change', () => {
+      ajouter([...champ.files], z.dataset.depotZone);
+      champ.value = '';
+    });
+  }
 
   // Envoi du questionnaire pendant un envoi de fichiers : on attend la fin, puis il part tout seul.
   form.addEventListener('submit', (ev) => {
@@ -352,6 +371,7 @@ function demarrer() {
     lignes.clear();
     refus.length = 0;
     liste.replaceChildren();
+    for (const l of listes.values()) l.replaceChildren();
     sauver();
     setTimeout(afficher, 0);
   });
@@ -372,6 +392,7 @@ function demarrer() {
 
   afficher();
   zone.classList.add('depot-pret');
+  for (const z of zones) z.classList.add('depot-pret');
 }
 
 if (zone && form && window.XMLHttpRequest && window.crypto && crypto.getRandomValues) demarrer();

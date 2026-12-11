@@ -29,15 +29,16 @@
 <div class="intro">
 <h1 data-t="titre">Démarrer mon projet</h1>
 <p class="intro-texte" data-t="intro">Une vingtaine de questions en six étapes : prévoyez une vingtaine de minutes. Nous construisons votre site à partir de vos réponses : chacune compte. Si vous hésitez, laissez vide ou choisissez « Conseillez-moi » : nous en parlerons ensemble.</p>
-<p class="note" data-t="note">Vos réponses restent dans ce navigateur, sur cet appareil, jusqu&#x27;à l&#x27;envoi : vous pouvez fermer la page et reprendre plus tard.</p>
+<p class="note" data-t="note">Vos réponses restent dans ce navigateur, sur cet appareil, jusqu&#x27;à l&#x27;envoi : vous pouvez fermer la page et reprendre plus tard. Les photos et vidéos que vous ajoutez au fil des questions, elles, nous parviennent tout de suite : voir « Vos données » en bas de page.</p>
+<p class="note"><a href="notice-photos.pdf" target="_blank" rel="noopener" data-t="depot_notice">Nos conseils pour photographier votre travail (PDF, une page)</a></p>
 <div class="brouillon" id="brouillon" role="status" hidden><p id="brouillon-message"></p><button type="button" class="bouton bouton-second" id="effacer"><span data-t="effacer">Effacer mes réponses</span></button></div>
 </div>
-<form class="formulaire" id="formulaire" action="https://submit-form.com/HZcjeh7Lj" method="post" accept-charset="UTF-8" data-version="2026-11-20" data-base="https://webexpresso.fr/questionnaire/">
+<form class="formulaire" id="formulaire" action="https://submit-form.com/HZcjeh7Lj" method="post" accept-charset="UTF-8" data-version="2026-12-11" data-base="https://webexpresso.fr/questionnaire/">
 <input type="hidden" name="_email.subject" value="Questionnaire WebExpresso">
 <input type="hidden" name="_redirect" value="https://webexpresso.fr/questionnaire/merci.html">
 <input type="hidden" name="_append" value="false">
 <input type="hidden" name="langue_formulaire" value="fr">
-<input type="hidden" name="version_questionnaire" value="2026-11-20">
+<input type="hidden" name="version_questionnaire" value="2026-12-11">
 <div class="piege" aria-hidden="true"><label for="_honeypot">Ne pas remplir</label><input type="text" id="_honeypot" name="_honeypot" tabindex="-1" autocomplete="off"></div>
 <div class="erreurs" id="erreurs" role="alert" tabindex="-1" hidden><p class="erreurs-titre" data-t="erreurs_titre">Il manque des réponses ou une réponse est à vérifier :</p><ul></ul></div>
 <section class="etape est-active" id="etape-activite" aria-labelledby="etape-activite-titre" data-rang="1">
@@ -76,6 +77,14 @@
 <input id="activite_zone" name="activite_zone" aria-describedby="activite_zone-exemple activite_zone-erreur" type="text" data-type="texte">
 <p class="erreur" id="activite_zone-erreur"></p>
 </div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="lieu" data-titre="Où vous travaillez">
+<p class="depot-invite" id="photos-lieu-aide" data-t="photos-lieu">Des photos de votre atelier, de votre boutique, de votre bureau, de votre véhicule ou de votre quartier ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-lieu" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-lieu-aide">
+<label for="photos-lieu" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
 </section>
 <section class="question" id="q3" aria-labelledby="q3-titre">
 <h3 id="q3-titre"><span class="question-numero">3</span> <span data-t="q3.titre">Depuis quand, et votre histoire</span></h3>
@@ -102,6 +111,14 @@
 <p class="aide" id="histoire_detail-aide" data-t="histoire_detail.aide">Laissez vide si vous ne savez pas : nous vous proposerons.</p>
 <textarea id="histoire_detail" name="histoire_detail" aria-describedby="histoire_detail-aide histoire_detail-erreur" data-type="texte_long" rows="4"></textarea>
 <p class="erreur" id="histoire_detail-erreur"></p>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="histoire" data-titre="Votre histoire">
+<p class="depot-invite" id="photos-histoire-aide" data-t="photos-histoire">Des portraits de vous, des photos au travail ou de vos débuts ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-histoire" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-histoire-aide">
+<label for="photos-histoire" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
 </div>
 </section>
 <section class="question" id="q4" aria-labelledby="q4-titre">
@@ -133,6 +150,14 @@
 <p class="exemple" id="site_actuel_a_changer-exemple" data-t="site_actuel_a_changer.exemple">Ex. : difficile à lire sur téléphone, photos datées, peu de demandes</p>
 <textarea id="site_actuel_a_changer" name="site_actuel_a_changer" aria-describedby="site_actuel_a_changer-exemple site_actuel_a_changer-erreur" data-type="texte_long" rows="4"></textarea>
 <p class="erreur" id="site_actuel_a_changer-erreur"></p>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="site-actuel" data-titre="Votre site actuel" data-si="site_actuel" data-si-valeurs="garder changer">
+<p class="depot-invite" id="photos-site-actuel-aide" data-t="photos-site-actuel">Des captures d&#x27;écran de votre site actuel, ou des photos à reprendre ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-site-actuel" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-site-actuel-aide">
+<label for="photos-site-actuel" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
 </div>
 <div class="champ">
 <label for="domaine"><span data-t="domaine.label">Adresse de site que vous possédez déjà (nom de domaine), s&#x27;il y en a une</span></label>
@@ -264,6 +289,14 @@
 <textarea id="offre_phare_detail" name="offre_phare_detail" aria-describedby="offre_phare_detail-exemple offre_phare_detail-erreur" data-type="texte_long" rows="4"></textarea>
 <p class="erreur" id="offre_phare_detail-erreur"></p>
 </div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="prestation-phare" data-titre="Votre prestation phare">
+<p class="depot-invite" id="photos-prestation-phare-aide" data-t="photos-prestation-phare">Des photos ou de courtes vidéos de cette prestation, ou de ses résultats ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-prestation-phare" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-prestation-phare-aide">
+<label for="photos-prestation-phare" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
 </section>
 <section class="question" id="q10" aria-labelledby="q10-titre">
 <h3 id="q10-titre"><span class="question-numero">10</span> <span data-t="q10.titre">Vos autres prestations</span></h3>
@@ -272,6 +305,14 @@
 <p class="exemple" id="offre_autres-exemple" data-t="offre_autres.exemple">Ex. : réfection d&#x27;assises de chaises ; vente de tissus d&#x27;ameublement</p>
 <textarea id="offre_autres" name="offre_autres" aria-describedby="offre_autres-exemple offre_autres-erreur" data-type="texte_long" rows="4"></textarea>
 <p class="erreur" id="offre_autres-erreur"></p>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="autres-prestations" data-titre="Vos autres prestations">
+<p class="depot-invite" id="photos-autres-prestations-aide" data-t="photos-autres-prestations">Des photos de vos autres prestations ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-autres-prestations" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-autres-prestations-aide">
+<label for="photos-autres-prestations" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
 </div>
 </section>
 <section class="question" id="q11" aria-labelledby="q11-titre">
@@ -282,6 +323,14 @@
 <p class="exemple" id="offre_a_pousser-exemple" data-t="offre_a_pousser.exemple">Ex. : restauration de fauteuils anciens, cuisines sur mesure</p>
 <input id="offre_a_pousser" name="offre_a_pousser" aria-describedby="offre_a_pousser-aide offre_a_pousser-exemple offre_a_pousser-erreur" type="text" data-type="texte">
 <p class="erreur" id="offre_a_pousser-erreur"></p>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="prestation-a-pousser" data-titre="La prestation à mettre en avant">
+<p class="depot-invite" id="photos-prestation-a-pousser-aide" data-t="photos-prestation-a-pousser">Des photos qui donnent envie de la choisir ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-prestation-a-pousser" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-prestation-a-pousser-aide">
+<label for="photos-prestation-a-pousser" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
 </div>
 </section>
 <section class="question" id="q12" aria-labelledby="q12-titre">
@@ -303,6 +352,14 @@
 <p class="exemple" id="prix_detail-exemple" data-t="prix_detail.exemple">Ex. : fauteuil Voltaire à partir de 450 €, tissu non compris</p>
 <textarea id="prix_detail" name="prix_detail" aria-describedby="prix_detail-exemple prix_detail-erreur" data-type="texte_long" rows="4"></textarea>
 <p class="erreur" id="prix_detail-erreur"></p>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="tarifs" data-titre="Vos prix">
+<p class="depot-invite" id="photos-tarifs-aide" data-t="photos-tarifs">Vous avez déjà des cartes, des menus ou des grilles de tarifs ? Prenez-les en photo, ou ajoutez les PDF.</p>
+<div class="depot-ajout">
+<input type="file" id="photos-tarifs" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-tarifs-aide">
+<label for="photos-tarifs" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter_fichier">Ajouter des photos ou des documents</span></label>
+</div>
+<ul class="depot-liste"></ul>
 </div>
 </section>
 <section class="question" id="q13" aria-labelledby="q13-titre">
@@ -377,6 +434,14 @@
 <textarea id="atout_fait" name="atout_fait" aria-describedby="atout_fait-aide atout_fait-erreur" required data-type="texte_long" rows="4"></textarea>
 <p class="erreur" id="atout_fait-erreur"></p>
 </div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="preuve" data-titre="Ce qui prouve votre différence">
+<p class="depot-invite" id="photos-preuve-aide" data-t="photos-preuve">Des photos qui le prouvent : labels, certificats, matières, outils, gestes ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-preuve" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-preuve-aide">
+<label for="photos-preuve" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
 </section>
 <div class="etape-actions"><button type="button" class="bouton bouton-second" data-action="precedent"><span data-t="precedent">Étape précédente</span></button><button type="button" class="bouton" data-action="suivant"><span data-t="suivant">Étape suivante</span></button></div>
 </section>
@@ -410,11 +475,27 @@
 <input id="realisation_1" name="realisation_1" aria-describedby="realisation_1-exemple realisation_1-erreur" type="text" data-type="texte">
 <p class="erreur" id="realisation_1-erreur"></p>
 </div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="realisation-1" data-titre="Réalisation 1" data-si="contenu_realisations">
+<p class="depot-invite" id="photos-realisation-1-aide" data-t="photos-realisation-1">Les photos ou vidéos de cette réalisation ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-realisation-1" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-realisation-1-aide">
+<label for="photos-realisation-1" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
 <div class="champ" data-si="contenu_realisations">
 <label for="realisation_2"><span data-t="realisation_2.label">Une réalisation dont vous êtes fier (2)</span></label>
 <p class="exemple" id="realisation_2-exemple" data-t="realisation_2.exemple">Ex. : Quoi, où, quelle année</p>
 <input id="realisation_2" name="realisation_2" aria-describedby="realisation_2-exemple realisation_2-erreur" type="text" data-type="texte">
 <p class="erreur" id="realisation_2-erreur"></p>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="realisation-2" data-titre="Réalisation 2" data-si="contenu_realisations">
+<p class="depot-invite" id="photos-realisation-2-aide" data-t="photos-realisation-2">Les photos ou vidéos de cette réalisation ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-realisation-2" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-realisation-2-aide">
+<label for="photos-realisation-2" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
 </div>
 <div class="champ" data-si="contenu_realisations">
 <label for="realisation_3"><span data-t="realisation_3.label">Une réalisation dont vous êtes fier (3)</span></label>
@@ -422,11 +503,43 @@
 <input id="realisation_3" name="realisation_3" aria-describedby="realisation_3-exemple realisation_3-erreur" type="text" data-type="texte">
 <p class="erreur" id="realisation_3-erreur"></p>
 </div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="realisation-3" data-titre="Réalisation 3" data-si="contenu_realisations">
+<p class="depot-invite" id="photos-realisation-3-aide" data-t="photos-realisation-3">Les photos ou vidéos de cette réalisation ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-realisation-3" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-realisation-3-aide">
+<label for="photos-realisation-3" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="autres-realisations" data-titre="Autres réalisations" data-si="contenu_realisations">
+<p class="depot-invite" id="photos-autres-realisations-aide" data-t="photos-autres-realisations">D&#x27;autres travaux à montrer ? Ajoutez-les ici : nous choisirons les plus belles images.</p>
+<div class="depot-ajout">
+<input type="file" id="photos-autres-realisations" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-autres-realisations-aide">
+<label for="photos-autres-realisations" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="avant-apres" data-titre="Avant et après" data-si="contenu_avant_apres">
+<p class="depot-invite" id="photos-avant-apres-aide" data-t="photos-avant-apres">Vos photos avant et après : idéalement la même vue, prise des deux côtés du travail.</p>
+<div class="depot-ajout">
+<input type="file" id="photos-avant-apres" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-avant-apres-aide">
+<label for="photos-avant-apres" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
 <div class="champ" data-si="contenu_avis">
 <label for="avis_texte"><span data-t="avis_texte.label">Deux ou trois avis, avec le nom que le client accepte de voir publié et d&#x27;où vient l&#x27;avis</span></label>
 <p class="aide" id="avis_texte-aide" data-t="avis_texte.aide">Copiez le texte exact, ou donnez le lien de votre page d&#x27;avis.</p>
 <textarea id="avis_texte" name="avis_texte" aria-describedby="avis_texte-aide avis_texte-erreur" data-type="texte_long" rows="4"></textarea>
 <p class="erreur" id="avis_texte-erreur"></p>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="avis" data-titre="Avis de clients" data-si="contenu_avis">
+<p class="depot-invite" id="photos-avis-aide" data-t="photos-avis">Des captures d&#x27;écran de vos avis, ou des photos de mots laissés par des clients ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-avis" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-avis-aide">
+<label for="photos-avis" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
 </div>
 <div class="champ" data-si="contenu_parcours">
 <label for="parcours_dates"><span data-t="parcours_dates.label">Vos dates clés</span></label>
@@ -434,11 +547,27 @@
 <textarea id="parcours_dates" name="parcours_dates" aria-describedby="parcours_dates-exemple parcours_dates-erreur" data-type="texte_long" rows="4"></textarea>
 <p class="erreur" id="parcours_dates-erreur"></p>
 </div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="parcours" data-titre="Votre parcours" data-si="contenu_parcours">
+<p class="depot-invite" id="photos-parcours-aide" data-t="photos-parcours">Des photos d&#x27;époque : vos débuts, une ouverture, d&#x27;anciens travaux ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-parcours" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-parcours-aide">
+<label for="photos-parcours" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
 <div class="champ" data-si="contenu_partenaires">
 <label for="partenaires_noms"><span data-t="partenaires_noms.label">Leurs noms, et ce qu&#x27;ils vous apportent</span></label>
 
 <textarea id="partenaires_noms" name="partenaires_noms" aria-describedby="partenaires_noms-erreur" data-type="texte_long" rows="4"></textarea>
 <p class="erreur" id="partenaires_noms-erreur"></p>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="partenaires" data-titre="Vos partenaires" data-si="contenu_partenaires">
+<p class="depot-invite" id="photos-partenaires-aide" data-t="photos-partenaires">Leurs logos, ou des photos de leurs produits chez vous ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-partenaires" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-partenaires-aide">
+<label for="photos-partenaires" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
 </div>
 <div class="champ" data-si="contenu_faq">
 <label for="faq_questions"><span data-t="faq_questions.label">Les questions, et votre réponse en quelques mots</span></label>
@@ -451,6 +580,14 @@
 <p class="exemple" id="etapes_travail-exemple" data-t="etapes_travail.exemple">Ex. : premier contact ; visite et devis ; réalisation ; livraison</p>
 <textarea id="etapes_travail" name="etapes_travail" aria-describedby="etapes_travail-exemple etapes_travail-erreur" data-type="texte_long" rows="4"></textarea>
 <p class="erreur" id="etapes_travail-erreur"></p>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="methode" data-titre="Votre façon de travailler" data-si="contenu_etapes">
+<p class="depot-invite" id="photos-methode-aide" data-t="photos-methode">Des photos ou une vidéo de vous au travail, étape par étape ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-methode" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-methode-aide">
+<label for="photos-methode" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
 </div>
 <div class="champ" data-si="contenu_horaires">
 <label for="horaires"><span data-t="horaires.label">Vos horaires</span></label>
@@ -470,6 +607,22 @@
 </div>
 <p class="erreur" id="groupe-visiteur-erreur"></p>
 </fieldset>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="video" data-titre="La vidéo à montrer" data-si="visiteur_video">
+<p class="depot-invite" id="photos-video-aide" data-t="photos-video">Les vidéos que le visiteur pourra regarder, si vous les avez déjà.</p>
+<div class="depot-ajout">
+<input type="file" id="photos-video" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-video-aide">
+<label for="photos-video" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="document" data-titre="Le document à télécharger" data-si="visiteur_telecharger">
+<p class="depot-invite" id="photos-document-aide" data-t="photos-document">Les documents à télécharger : tarifs ou plaquette, en PDF ou en photos.</p>
+<div class="depot-ajout">
+<input type="file" id="photos-document" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-document-aide">
+<label for="photos-document" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter_fichier">Ajouter des photos ou des documents</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
 <div class="champ">
 <label for="visiteur_autre"><span data-t="visiteur_autre.label">Un autre besoin ? Décrivez-le</span></label>
 <p class="aide" id="visiteur_autre-aide" data-t="visiteur_autre.aide">Paiement en ligne, espace client, prise de rendez-vous intégrée : ces besoins sont étudiés à part et ne sont pas compris d&#x27;office.</p>
@@ -570,7 +723,7 @@
 <h3 id="q19-titre"><span class="question-numero">19</span> <span data-t="q19.titre">Ce qui existe déjà</span></h3>
 <fieldset class="champ groupe" id="groupe-identite" data-groupe="identite" data-type="cases" aria-describedby="groupe-identite-aide groupe-identite-erreur">
 <legend><span data-t="groupe-identite.label">Vous avez déjà</span></legend>
-<p class="aide" id="groupe-identite-aide" data-t="groupe-identite.aide">Les fichiers (logo, charte graphique) se déposent dans le dossier partagé, à l&#x27;étape 6.</p>
+<p class="aide" id="groupe-identite-aide" data-t="groupe-identite.aide">Si vous avez un logo ou une charte graphique, ajoutez-les juste en dessous.</p>
 <div class="options">
 <label class="option" for="identite_logo"><input type="checkbox" id="identite_logo" name="identite_logo" value="oui"> <span data-t="identite_logo.label">Un logo</span></label>
 <label class="option" for="identite_couleurs"><input type="checkbox" id="identite_couleurs" name="identite_couleurs" value="oui"> <span data-t="identite_couleurs.label">Des couleurs à respecter</span></label>
@@ -592,6 +745,14 @@
 <input id="identite_polices_detail" name="identite_polices_detail" aria-describedby="identite_polices_detail-erreur" type="text" data-type="texte">
 <p class="erreur" id="identite_polices_detail-erreur"></p>
 </div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="identite" data-titre="Logo et supports existants">
+<p class="depot-invite" id="photos-identite-aide" data-t="photos-identite">Votre logo, vos cartes de visite, vos flyers, votre devanture ou votre véhicule marqué ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-identite" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-identite-aide">
+<label for="photos-identite" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter_fichier">Ajouter des photos ou des documents</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
 </section>
 <section class="question" id="q20" aria-labelledby="q20-titre">
 <h3 id="q20-titre"><span class="question-numero">20</span> <span data-t="q20.titre">L&#x27;emblème de votre métier</span></h3>
@@ -601,6 +762,14 @@
 <details class="exemples"><summary><span data-t="exemples">Voir des exemples</span></summary><ul><li><span data-t="embleme_metier.exemples.0">Boulanger : le pain, la farine, le four</span></li><li><span data-t="embleme_metier.exemples.1">Ébéniste : le bois, le rabot, un assemblage</span></li><li><span data-t="embleme_metier.exemples.2">Céramiste : la terre, le tour, un bol tourné</span></li><li><span data-t="embleme_metier.exemples.3">Couvreur : l&#x27;ardoise, le marteau de couvreur, un faîtage</span></li><li><span data-t="embleme_metier.exemples.4">Fleuriste : la pivoine, le sécateur, un bouquet</span></li></ul></details>
 <input id="embleme_metier" name="embleme_metier" aria-describedby="embleme_metier-aide embleme_metier-erreur" type="text" data-type="texte">
 <p class="erreur" id="embleme_metier-erreur"></p>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="embleme" data-titre="Emblème du métier">
+<p class="depot-invite" id="photos-embleme-aide" data-t="photos-embleme">Des photos de cette matière, de cet outil ou de cet objet ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-embleme" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-embleme-aide">
+<label for="photos-embleme" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
 </div>
 </section>
 <section class="question" id="q21" aria-labelledby="q21-titre">
@@ -617,10 +786,22 @@
 </fieldset>
 <div class="champ" data-si="objet_3d" data-si-valeurs="oui conseil">
 <label for="objet_3d_quoi"><span data-t="objet_3d_quoi.label">Quel objet ?</span></label>
-<p class="aide" id="objet_3d_quoi-aide" data-t="objet_3d_quoi.aide">Pour que nous puissions le reproduire, ajoutez à la dernière étape au moins 3 photos de cet objet, prises sous des angles différents : de face, de côté et de dessus. Fond uni, bonne lumière, objet entier dans l&#x27;image, et personne sur la photo.</p>
+<p class="aide" id="objet_3d_quoi-aide" data-t="objet_3d_quoi.aide">Pour que nous puissions le reproduire, ajoutez juste en dessous au moins 3 photos de cet objet, prises sous des angles différents : de face, de côté et de dessus. Fond uni, bonne lumière, objet entier dans l&#x27;image, et personne sur la photo.</p>
 <p class="exemple" id="objet_3d_quoi-exemple" data-t="objet_3d_quoi.exemple">Ex. : mon vase en grès à col étroit, ma miche au levain</p>
 <input id="objet_3d_quoi" name="objet_3d_quoi" aria-describedby="objet_3d_quoi-aide objet_3d_quoi-exemple objet_3d_quoi-erreur" type="text" data-type="texte">
 <p class="erreur" id="objet_3d_quoi-erreur"></p>
+</div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="objet-3d" data-titre="Objet à reproduire en 3D" data-si="objet_3d" data-si-valeurs="oui conseil">
+<p class="depot-invite" id="photos-objet-3d-aide" data-t="photos-objet-3d">Au moins 3 photos de l&#x27;objet : de face, de côté et de dessus.</p>
+<div class="depot-ajout">
+<input type="file" id="photos-objet-3d" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-objet-3d-aide">
+<label for="photos-objet-3d" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
+<div class="champ champ-case" data-si="objet_3d" data-si-valeurs="oui conseil">
+<label class="option" for="fichiers_objet_3d"><input type="checkbox" id="fichiers_objet_3d" name="fichiers_objet_3d" value="oui" aria-describedby="fichiers_objet_3d-erreur" data-type="case"> <span data-t="fichiers_objet_3d.label">J&#x27;ai ajouté au moins 3 photos de l&#x27;objet à reproduire en 3D, prises sous des angles différents (de face, de côté, de dessus)</span></label>
+<p class="erreur" id="fichiers_objet_3d-erreur"></p>
 </div>
 </section>
 <section class="question" id="q22" aria-labelledby="q22-titre">
@@ -651,6 +832,14 @@
 <textarea id="sites_aimes" name="sites_aimes" aria-describedby="sites_aimes-aide sites_aimes-exemple sites_aimes-erreur" data-type="texte_long" rows="4"></textarea>
 <p class="erreur" id="sites_aimes-erreur"></p>
 </div>
+<div class="champ champ-depot depot-question depot-js-seul" data-depot-zone="inspirations" data-titre="Ce qui vous plaît">
+<p class="depot-invite" id="photos-inspirations-aide" data-t="photos-inspirations">Des captures d&#x27;écran de sites, d&#x27;affiches ou de décorations qui vous plaisent ?</p>
+<div class="depot-ajout">
+<input type="file" id="photos-inspirations" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="photos-inspirations-aide">
+<label for="photos-inspirations" class="bouton bouton-second depot-bouton"><span data-t="depot_ajouter">Ajouter des photos ou des vidéos</span></label>
+</div>
+<ul class="depot-liste"></ul>
+</div>
 </section>
 <div class="etape-actions"><button type="button" class="bouton bouton-second" data-action="precedent"><span data-t="precedent">Étape précédente</span></button><button type="button" class="bouton" data-action="suivant"><span data-t="suivant">Étape suivante</span></button></div>
 </section>
@@ -662,10 +851,11 @@
 <p class="etape-intro" data-t="etape-envoi.intro">Dernière étape : ce que la loi demande sur tout site professionnel, et vos fichiers.</p>
 </header>
 <section class="question" id="q23" aria-labelledby="q23-titre">
-<h3 id="q23-titre"><span class="question-numero">23</span> <span data-t="q23.titre">Vos photos et documents</span></h3>
+<h3 id="q23-titre"><span class="question-numero">23</span> <span data-t="q23.titre">Autre chose à nous envoyer ?</span></h3>
 <div class="champ champ-depot" id="fichiers_depot-zone" data-depot data-bucket="webexpresso-depots.firebasestorage.app" data-max-fichiers="60" data-max-mo="2048">
-<p class="depot-titre" data-t="fichiers_depot.label">Vos photos et vidéos</p>
-<p class="aide" id="fichiers_depot-aide" data-t="fichiers_depot.aide">Choisissez-les depuis votre téléphone ou votre ordinateur : elles partent pendant que vous finissez le questionnaire. Photos, vidéos ou PDF, jusqu&#x27;à 60 fichiers de 2 Go chacun au plus.</p>
+<p class="depot-titre" data-t="fichiers_depot.label">Autres photos, vidéos ou documents</p>
+<p class="aide" id="fichiers_depot-aide" data-t="fichiers_depot.aide">Seulement pour ce qui ne correspond à aucune question : les photos liées à une question s&#x27;ajoutent juste sous elle. Photos, vidéos ou PDF, jusqu&#x27;à 60 fichiers de 2 Go chacun au plus, pour tout le questionnaire.</p>
+<p class="aide"><a href="notice-photos.pdf" target="_blank" rel="noopener" data-t="depot_notice">Nos conseils pour photographier votre travail (PDF, une page)</a></p>
 <p class="depot-sans-js" data-t="depot_sans_js">L&#x27;envoi direct de fichiers ne fonctionne pas dans ce navigateur : donnez plutôt le lien d&#x27;un dossier partagé ci-dessous.</p>
 <div class="depot-js">
 <input type="file" id="fichiers_depot-choix" class="depot-choix" multiple accept="image/*,video/*,.heic,.heif,.mov,application/pdf" aria-describedby="fichiers_depot-aide fichiers_depot-etat">
@@ -682,7 +872,7 @@
 <p class="erreur" id="fichiers_lien-erreur"></p>
 </div>
 <fieldset class="champ groupe" id="groupe-fichiers_contenu" data-groupe="fichiers_contenu" data-type="cases" aria-describedby="groupe-fichiers_contenu-erreur">
-<legend><span data-t="groupe-fichiers_contenu.label">Vos fichiers contiennent</span></legend>
+<legend><span data-t="groupe-fichiers_contenu.label">Ces fichiers (ou le lien) contiennent</span></legend>
 
 <div class="options options-courtes">
 <label class="option" for="fichiers_contenu_realisations"><input type="checkbox" id="fichiers_contenu_realisations" name="fichiers_contenu_realisations" value="oui"> <span data-t="fichiers_contenu_realisations.label">Des photos de réalisations</span></label>
@@ -693,10 +883,6 @@
 </div>
 <p class="erreur" id="groupe-fichiers_contenu-erreur"></p>
 </fieldset>
-<div class="champ champ-case" data-si="objet_3d" data-si-valeurs="oui conseil">
-<label class="option" for="fichiers_objet_3d"><input type="checkbox" id="fichiers_objet_3d" name="fichiers_objet_3d" value="oui" aria-describedby="fichiers_objet_3d-erreur" data-type="case"> <span data-t="fichiers_objet_3d.label">J&#x27;ai ajouté au moins 3 photos de l&#x27;objet à reproduire en 3D, prises sous des angles différents (de face, de côté, de dessus)</span></label>
-<p class="erreur" id="fichiers_objet_3d-erreur"></p>
-</div>
 <div class="champ">
 <label for="fichiers_a_ne_pas_publier"><span data-t="fichiers_a_ne_pas_publier.label">Un fichier à ne pas publier ? Indiquez lequel</span></label>
 
@@ -810,7 +996,7 @@
 <p data-t="donnees.court">WebExpresso utilise vos réponses pour étudier votre projet et préparer votre site. Elles sont transmises par Formspark (société belge, stockage dans l&#x27;Union européenne, avec deux sous-traitants techniques aux États-Unis). Les photos et vidéos que vous ajoutez sont stockées chez Google Cloud, à Paris, 30 jours au plus. Si vous demandez un objet en 3D, ses photos seules sont aussi confiées, avec votre accord, à un service américain. Vous pouvez y accéder, les faire rectifier ou effacer en écrivant à contact@webexpresso.fr.</p>
 <p><a href="#vos-donnees"><span data-t="lien_donnees">Lire « Vos données »</span></a></p>
 </div>
-<p class="aide" data-t="q27.aide">Totaux minimum à payer : Essentiel, 200 € en une seule fois ; Autonome, 290 € au minimum (200 € + 3 mois à 30 €) ; Autonome + accompagnement, 400 € au minimum (250 € + 3 mois à 50 €) ; sur demande, Autonome sans abonnement, 500 € en une seule fois. Ce sont des prix de lancement, valables jusqu'au 31 mars 2027 et gardés pendant toute la durée de votre contrat. Le questionnaire et la vidéo explicative de votre site sont gratuits : rien à payer avant. Vous gardez toujours votre site si vous arrêtez. L&#x27;adresse du site (environ 10 à 15 € par an) est toujours à votre nom et à votre charge ; l&#x27;hébergement du site, gratuit, est aussi à votre nom ; pendant un abonnement Autonome, nous nous en occupons pour vous. Le détail figure dans les conditions de vente.</p>
+<p class="aide" data-t="q27.aide">Totaux minimum à payer : Essentiel, 200 € en une seule fois ; Autonome, 290 € au minimum (200 € + 3 mois à 30 €) ; Autonome + accompagnement, 400 € au minimum (250 € + 3 mois à 50 €) ; sur demande, Autonome sans abonnement, 500 € en une seule fois. Ce sont des prix de lancement, valables jusqu&#x27;au 31 mars 2027 et gardés pendant toute la durée de votre contrat. Le questionnaire et la vidéo explicative de votre site sont gratuits : rien à payer avant. Vous gardez toujours votre site si vous arrêtez. L&#x27;adresse du site (environ 10 à 15 € par an) est toujours à votre nom et à votre charge ; l&#x27;hébergement du site, gratuit, est aussi à votre nom ; pendant un abonnement Autonome, nous nous en occupons pour vous. Le détail figure dans les conditions de vente.</p>
 <div class="champ champ-case">
 <label class="option" for="confirm_exactitude"><input type="checkbox" id="confirm_exactitude" name="confirm_exactitude" value="oui" required aria-describedby="confirm_exactitude-erreur" data-type="case"> <span data-t="confirm_exactitude.label">Les informations données sont exactes, à ma connaissance.</span> <span class="requis">(<span data-t="obligatoire">obligatoire</span>)</span></label>
 <p class="erreur" id="confirm_exactitude-erreur"></p>
