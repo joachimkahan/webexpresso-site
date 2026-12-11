@@ -343,6 +343,28 @@
     .poste .poste-notes { margin-top: 16px; }   /* la ligne de l'exemple, sous le chant du plateau */
 }
 
+/* ── Téléphone : l'ordinateur est la pièce maîtresse. Écran presque bord à bord, aucun texte autour, deux boutons.
+   Les textes restent lus par les moteurs de recherche et les lecteurs d'écran. Cadrage : TELEPHONE dans poste-scene.js ;
+   les repères en % ci-dessous suivent ce cadrage. */
+@media (max-width: 639.98px) {
+    .poste {
+        --poste-comptoir: 65%;
+        --tuile: 800px;
+        --ombres:
+            radial-gradient(ellipse 19% 2.6% at 50% 78.8%, oklch(0.28 0.05 55 / 0.36), oklch(0.28 0.05 55 / 0) 72%),
+            radial-gradient(ellipse 52% 3.4% at 50% 95.6%, oklch(0.28 0.05 55 / 0.5), oklch(0.28 0.05 55 / 0) 72%);
+        padding-top: 0;
+    }
+    .poste .poste-ordinateur { margin-top: 0; }
+    .poste .poste-scene { aspect-ratio: 0.88; }
+    .poste .poste-accroche,
+    .poste .poste-notes {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    .poste .poste-actions { margin-top: 12px; }
+}
+
 /* ── Grand écran : l'ordinateur au centre ; accroche à gauche, ligne de l'exemple à droite, boutons en bas à gauche ── */
 @media (min-width: 1000px) {
     .poste {

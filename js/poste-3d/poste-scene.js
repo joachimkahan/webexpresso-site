@@ -36,6 +36,9 @@ let DISTANCE = 5.1;              // téléphone et tablette ; recalculée dans a
 const VISEE = new THREE.Vector3(0, 0.76, 0.06);
 const VISEE_X_GRAND = 0;         // poste exactement au centre
 const ECRAN_L = 1024, ECRAN_H = 640;
+// Téléphone : l'écran remplit presque toute la largeur, la scène est un peu plus haute que large (ajouts-poste.css)
+const TELEPHONE = '(max-width: 639.98px)';
+const FORMAT_TELEPHONE = 0.88;   // largeur / hauteur de la scène
 
 const lisse = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const sortir = (t) => 1 - Math.pow(1 - t, 3);
@@ -897,13 +900,16 @@ export function demarrer(poste, options) {
         tasseCoin.position.set(ici.x - expresso.rayonSoucoupe * echelle * 0.12, 0, ici.z);   // anse et cuillère débordent à droite
     }
     function ajuster() {
-        const l = capture && !captureTasse ? 1600 : zone.clientWidth, h = capture && !captureTasse ? 1400 : zone.clientHeight;
-        if (!l || !h) return;
         const grand = window.matchMedia('(min-width: 1000px)').matches;
+        const tel = window.matchMedia(TELEPHONE).matches;
+        const hCapture = tel ? Math.round(1600 / FORMAT_TELEPHONE) : 1400;
+        const l = capture && !captureTasse ? 1600 : zone.clientWidth, h = capture && !captureTasse ? hCapture : zone.clientHeight;
+        if (!l || !h) return;
         VISEE.x = grand ? VISEE_X_GRAND : 0;
-        DISTANCE = grand ? 5.65 : 5.1;   // dès 1000 px, écran et clavier réduits de 10 %
-        VISEE.y = grand ? 0.72 : 0.76;
+        DISTANCE = grand ? 5.65 : tel ? 5.02 : 5.1;   // dès 1000 px, écran et clavier réduits de 10 %
+        VISEE.y = grand ? 0.72 : tel ? 0.84 : 0.76;
         clavier.position.z = grand ? 0.28 : CLAVIER_Z;   // dès 1000 px, le clavier descend un peu
+        clavier.scale.setScalar(tel ? 1.13 : CLAVIER_ECHELLE);   // téléphone : à peine plus large que l'écran, rien de coupé
         renderer.shadowMap.needsUpdate = true;
         placerCamera();
         renderer.setSize(l, h, false);
