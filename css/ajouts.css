@@ -1001,11 +1001,12 @@
    les repères en % ci-dessous suivent ce cadrage. */
 @media (max-width: 639.98px) {
     .poste {
-        --poste-comptoir: 65.5%;
+        /* repères mesurés depuis le haut de la scène, en largeur d'écran (cadrage CADRE_BAS) */
+        --poste-comptoir: 71.2vw;
         --tuile: 800px;
         --ombres:
-            radial-gradient(ellipse 19% 2.6% at 50% 80%, oklch(0.28 0.05 55 / 0.36), oklch(0.28 0.05 55 / 0) 72%),
-            radial-gradient(ellipse 52% 3.4% at 50% 96%, oklch(0.28 0.05 55 / 0.5), oklch(0.28 0.05 55 / 0) 72%);
+            radial-gradient(ellipse 19vw 2.6vw at 50% 87vw, oklch(0.28 0.05 55 / 0.36), oklch(0.28 0.05 55 / 0) 72%),
+            radial-gradient(ellipse 52vw 3.4vw at 50% 104.4vw, oklch(0.28 0.05 55 / 0.5), oklch(0.28 0.05 55 / 0) 72%);
         padding-block: 0;
         /* le haut de page remplit tout l'écran, même quand la barre du navigateur se replie : la section suivante
            n'apparaît qu'en faisant défiler (56 px = l'en-tête, 58 px, moins 2 px de marge) */
@@ -1020,7 +1021,13 @@
         min-height: calc(100svh - 56px);
     }
     .poste .poste-ordinateur { margin-top: auto; }
-    .poste .poste-scene { aspect-ratio: 0.92; }
+    /* l'ordinateur et la table descendent aussi bas que possible, en laissant la place de la phrase et du bouton */
+    .poste .poste-scene {
+        aspect-ratio: auto;
+        height: clamp(108.7vw, calc(100vh - 248px), 142vw);
+        height: clamp(108.7vw, calc(100svh - 248px), 142vw);
+    }
+    .poste .poste-secours { object-fit: cover; object-position: 50% 0; }
     .poste .poste-accroche { margin-top: auto; padding-top: 10px; line-height: 1.2; }
     .poste .poste-grand { font-size: clamp(1.25rem, 5.6vw, 1.5rem); line-height: 1.18; }
     .poste .poste-suite,
@@ -1031,6 +1038,34 @@
     }
     .poste .poste-actions { margin-top: auto; margin-bottom: auto; padding-top: 10px; }
     .poste .poste-actions .bouton:first-child { display: none; }   /* « Commencer » reste dans l'en-tête */
+}
+
+/* Téléphone haut : bureau vu un peu plus du dessus, clavier avancé (CADRE_HAUT de poste-scene.js). La 3D fige son
+   choix dans data-cadre, pour que rien ne change quand la barre du navigateur se replie ; avant elle, ou sans elle,
+   la condition d'écran décide. */
+@media (max-width: 639.98px) {
+    .poste[data-cadre="haut"] {
+        --poste-comptoir: 68.2vw;
+        --ombres:
+            radial-gradient(ellipse 19vw 3vw at 50% 81vw, oklch(0.28 0.05 55 / 0.36), oklch(0.28 0.05 55 / 0) 72%),
+            radial-gradient(ellipse 52vw 4vw at 50% 120.6vw, oklch(0.28 0.05 55 / 0.5), oklch(0.28 0.05 55 / 0) 72%);
+    }
+    .poste[data-cadre="haut"] .poste-scene {
+        height: clamp(123vw, calc(100vh - 248px), 142vw);
+        height: clamp(123vw, calc(100svh - 248px), 142vw);
+    }
+}
+@media (max-width: 639.98px) and (max-aspect-ratio: 6/11) and (min-height: 700px) {
+    .poste:not([data-cadre]) {
+        --poste-comptoir: 68.2vw;
+        --ombres:
+            radial-gradient(ellipse 19vw 3vw at 50% 81vw, oklch(0.28 0.05 55 / 0.36), oklch(0.28 0.05 55 / 0) 72%),
+            radial-gradient(ellipse 52vw 4vw at 50% 120.6vw, oklch(0.28 0.05 55 / 0.5), oklch(0.28 0.05 55 / 0) 72%);
+    }
+    .poste:not([data-cadre]) .poste-scene {
+        height: clamp(123vw, calc(100vh - 248px), 142vw);
+        height: clamp(123vw, calc(100svh - 248px), 142vw);
+    }
 }
 
 /* ── Grand écran : l'ordinateur au centre ; accroche à gauche, ligne de l'exemple à droite, boutons en bas à gauche ── */

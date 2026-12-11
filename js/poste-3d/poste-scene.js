@@ -36,9 +36,16 @@ let DISTANCE = 5.1;              // téléphone et tablette ; recalculée dans a
 const VISEE = new THREE.Vector3(0, 0.76, 0.06);
 const VISEE_X_GRAND = 0;         // poste exactement au centre
 const ECRAN_L = 1024, ECRAN_H = 640;
-// Téléphone : l'écran remplit presque toute la largeur, la scène est un peu plus haute que large (ajouts-poste.css)
+// Téléphone : l'écran remplit presque toute la largeur et la scène descend aussi bas que l'écran le permet
+// (ajouts-poste.css). Le cadrage se règle sur la LARGEUR et reste calé en haut : une scène plus haute montre
+// seulement plus de plateau vers le bas.
 const TELEPHONE = '(max-width: 639.98px)';
-const FORMAT_TELEPHONE = 0.92;   // largeur / hauteur de la scène
+const TELEPHONE_HAUT = '(max-width: 639.98px) and (max-aspect-ratio: 6/11) and (min-height: 700px)';   // même condition dans le CSS et le HTML
+const FORMAT_TELEPHONE = 0.92;    // largeur / hauteur du plein cadre de la caméra
+const FORMAT_IMAGE_TEL = 0.625;   // image d'attente : aussi haute que la plus haute scène (160vw), rognée par le bas
+// écran haut : le bureau est vu un peu plus du dessus, le clavier avance et la tasse aussi
+const CADRE_BAS = { distance: 4.79, visee: 0.84, elevation: 0.30, clavierZ: 0.02, echelle: 1.13, tasseZ: -0.52 };
+const CADRE_HAUT = { distance: 4.85, visee: 0.893, elevation: 0.44, clavierZ: 0.5, echelle: 1.08, tasseZ: -0.25 };
 
 const lisse = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const sortir = (t) => 1 - Math.pow(1 - t, 3);
@@ -628,8 +635,9 @@ export function demarrer(poste, options) {
         }
     }
 
+    let elevation = ELEVATION, cadreTel = null, largeurCadre = 0;
     function placerCamera() {
-        const el = ELEVATION;
+        const el = elevation;
         camera.position.set(VISEE.x, VISEE.y + Math.sin(el) * DISTANCE, VISEE.z + Math.cos(el) * DISTANCE);
         camera.lookAt(VISEE);
     }
@@ -878,14 +886,15 @@ export function demarrer(poste, options) {
     // La tasse fait face aux boutons : à droite, sur l'axe de la colonne, à leur hauteur. Le point voulu à l'écran
     // est reporté sur le plateau, et la taille se règle sur la place laissée par le clavier.
     function placerTasse(l, h, grand) {
-        const camY = VISEE.y + Math.sin(ELEVATION) * DISTANCE;
-        const camZ = VISEE.z + Math.cos(ELEVATION) * DISTANCE;
+        const camY = VISEE.y + Math.sin(elevation) * DISTANCE;
+        const camZ = VISEE.z + Math.cos(elevation) * DISTANCE;
         const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
         if (!grand) {
-            const prof = camY * Math.sin(ELEVATION) + (camZ + 0.52) * Math.cos(ELEVATION);
+            const z = cadreTel ? cadreTel.tasseZ : -0.52;
+            const prof = camY * Math.sin(elevation) + (camZ - z) * Math.cos(elevation);
             const demiL = prof * tan * (l / h);
             tasseCoin.scale.setScalar(0.36);
-            tasseCoin.position.set(Math.min(demiL - expresso.rayonSoucoupe * 0.36 - 0.08, 0.76), 0, -0.52);
+            tasseCoin.position.set(Math.min(demiL - expresso.rayonSoucoupe * 0.36 - 0.08, 0.76), 0, z);
             return;
         }
         camera.updateMatrixWorld();
@@ -902,20 +911,37 @@ export function demarrer(poste, options) {
     function ajuster() {
         const grand = window.matchMedia('(min-width: 1000px)').matches;
         const tel = window.matchMedia(TELEPHONE).matches;
-        const hCapture = tel ? Math.round(1600 / FORMAT_TELEPHONE) : 1400;
+        const hCapture = tel ? Math.round(1600 / FORMAT_IMAGE_TEL) : 1400;
         const l = capture && !captureTasse ? 1600 : zone.clientWidth, h = capture && !captureTasse ? hCapture : zone.clientHeight;
         if (!l || !h) return;
         VISEE.x = grand ? VISEE_X_GRAND : 0;
-        DISTANCE = grand ? 5.65 : tel ? 4.79 : 5.1;   // dès 1000 px, écran et clavier réduits de 10 %
-        VISEE.y = grand ? 0.72 : tel ? 0.84 : 0.76;
-        clavier.position.z = grand ? 0.28 : tel ? 0.02 : CLAVIER_Z;   // dès 1000 px il descend un peu ; téléphone : il recule du bord
-        clavier.scale.setScalar(tel ? 1.13 : CLAVIER_ECHELLE);   // téléphone : à peine plus large que l'écran, rien de coupé
+        // le cadrage du téléphone est choisi à l'ouverture et quand la largeur change : la barre du navigateur
+        // qui se replie pendant le défilement ne fait rien bouger
+        const largeur = zone.clientWidth;
+        const section = zone.closest('.poste');   // le CSS suit le choix fait ici (data-cadre)
+        if (!tel) { cadreTel = null; largeurCadre = 0; delete section.dataset.cadre; }
+        else if (largeur !== largeurCadre) {
+            largeurCadre = largeur;
+            const haut = window.matchMedia(TELEPHONE_HAUT).matches;
+            cadreTel = haut ? CADRE_HAUT : CADRE_BAS;
+            section.dataset.cadre = haut ? 'haut' : 'bas';
+        }
+        const c = cadreTel;
+        DISTANCE = grand ? 5.65 : c ? c.distance : 5.1;   // dès 1000 px, écran et clavier réduits de 10 %
+        VISEE.y = grand ? 0.72 : c ? c.visee : 0.76;
+        elevation = c ? c.elevation : ELEVATION;
+        clavier.position.z = grand ? 0.28 : c ? c.clavierZ : CLAVIER_Z;   // dès 1000 px, le clavier descend un peu
+        clavier.scale.setScalar(c ? c.echelle : CLAVIER_ECHELLE);   // téléphone : à peine plus large que l'écran, rien de coupé
         renderer.shadowMap.needsUpdate = true;
         placerCamera();
         renderer.setSize(l, h, false);
-        camera.aspect = l / h;
+        // téléphone : le plein cadre suit la largeur, et la vue le prolonge vers le bas
+        const hCadre = c ? l / FORMAT_TELEPHONE : h;
+        camera.aspect = l / hCadre;
+        if (c) camera.setViewOffset(l, hCadre, 0, 0, l, h);
+        else camera.clearViewOffset();
         camera.updateProjectionMatrix();
-        placerTasse(l, h, grand && (!capture || captureTasse));
+        placerTasse(l, hCadre, grand && (!capture || captureTasse));
         // sur grand écran la place de la tasse dépend de la largeur : l'image d'attente la reçoit à part (secours-tasse.webp) ;
         // en dessous de 1000 px la scène garde ses proportions et la tasse est dans l'image
         tasseCoin.visible = !capture || captureTasse || !grand;
