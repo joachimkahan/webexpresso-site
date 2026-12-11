@@ -1135,6 +1135,26 @@
     }
 }
 
+/* ── Téléphone (11/12/2026) : l'ordinateur un peu plus petit, pour laisser des marges de chaque côté, et un peu plus bas.
+   --reduit multiplie tous les repères en largeur d'écran de la scène (comptoir, ombres) : le cadrage reste le même, en plus petit.
+   Le plateau de bois, lui, garde toute la largeur. ── */
+@media (max-width: 639.98px) {
+    .poste {
+        --reduit: 0.93;
+        --poste-comptoir: calc(67vw * var(--reduit));
+        --ombres:
+            radial-gradient(ellipse calc(19vw * var(--reduit)) calc(3vw * var(--reduit)) at 50% calc(80.5vw * var(--reduit)), oklch(0.28 0.05 55 / 0.36), oklch(0.28 0.05 55 / 0) 72%),
+            radial-gradient(ellipse calc(52vw * var(--reduit)) calc(3.8vw * var(--reduit)) at 50% calc(114.2vw * var(--reduit)), oklch(0.28 0.05 55 / 0.5), oklch(0.28 0.05 55 / 0) 72%);
+    }
+    .poste .poste-grille { padding-top: 14px; }
+    .poste .poste-scene {
+        width: calc(100% * var(--reduit));
+        margin-inline: auto;
+        height: clamp(calc(122vw * var(--reduit)), calc((100vh - 184px) * var(--reduit)), calc(134vw * var(--reduit)));
+        height: clamp(calc(122vw * var(--reduit)), calc((100svh - 184px) * var(--reduit)), calc(134vw * var(--reduit)));
+    }
+}
+
 /* ajouts-prix-lancement.css */
 /* ajouts-prix-lancement.css : page Formules et prix, prix de lancement jusqu'au 31 mars 2027.
    Hausse annoncée, jamais de prix barré : le tarif du 1er avril 2027 n'a jamais été pratiqué (prix de référence fictif interdit). */
