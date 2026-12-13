@@ -160,7 +160,7 @@ def construire() -> dict[str, str]:
         autre_langue = "en" if langue == "fr" else "fr"
         vers_autre = "en/" if langue == "fr" else "../"
         gabarit = inclure((SOURCE / nom_gabarit).read_text(encoding="utf-8"), langue)
-        for fichier in sorted((SOURCE / dossier).glob("*.html")):
+        for fichier in sorted((SOURCE / dossier).glob("*.html"), key=lambda f: (f.name != "index.html", f.name)):
             meta, contenu = lire_page(fichier)
             titre = meta["titre"] if meta.get("titre-seul") == "oui" else f"{meta['titre']} | WebExpresso"
             autre = vers_autre + (fichier.name if fichier.name in noms[autre_langue] and fichier.name != "index.html" else "")

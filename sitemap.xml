@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://webexpresso.fr/</loc></url>
   <url><loc>https://webexpresso.fr/accessibilite.html</loc></url>
   <url><loc>https://webexpresso.fr/comment-ca-se-passe.html</loc></url>
   <url><loc>https://webexpresso.fr/conditions.html</loc></url>
@@ -8,17 +9,16 @@
   <url><loc>https://webexpresso.fr/exemples.html</loc></url>
   <url><loc>https://webexpresso.fr/formules.html</loc></url>
   <url><loc>https://webexpresso.fr/garanties.html</loc></url>
-  <url><loc>https://webexpresso.fr/</loc></url>
   <url><loc>https://webexpresso.fr/mentions-legales.html</loc></url>
   <url><loc>https://webexpresso.fr/questions.html</loc></url>
   <url><loc>https://webexpresso.fr/qui-sommes-nous.html</loc></url>
   <url><loc>https://webexpresso.fr/resilier.html</loc></url>
   <url><loc>https://webexpresso.fr/retractation.html</loc></url>
+  <url><loc>https://webexpresso.fr/en/</loc></url>
   <url><loc>https://webexpresso.fr/en/comment-ca-se-passe.html</loc></url>
   <url><loc>https://webexpresso.fr/en/contact.html</loc></url>
   <url><loc>https://webexpresso.fr/en/exemples.html</loc></url>
   <url><loc>https://webexpresso.fr/en/formules.html</loc></url>
-  <url><loc>https://webexpresso.fr/en/</loc></url>
   <url><loc>https://webexpresso.fr/en/questions.html</loc></url>
   <url><loc>https://webexpresso.fr/en/qui-sommes-nous.html</loc></url>
 </urlset>
