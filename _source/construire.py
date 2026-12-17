@@ -170,7 +170,7 @@ def construire() -> dict[str, str]:
                 ajouts_page += f'    <link rel="preload" href="{{{{racine}}}}assets/poste/ecrans/{ecran}.webp" as="image">\n'
             html = gabarit.replace("{{ajouts}}", ajouts_page).replace("{{contenu}}", inclure(contenu, langue))
             html = re.sub(r"\{\{courant:([a-z-]+)\}\}", lambda m: ' aria-current="page"' if m.group(1) == meta.get("menu") else "", html)
-            robots = "noindex, follow" if meta.get("robots") == "noindex" else "index, follow"
+            robots = "noindex, follow" if meta.get("robots") == "noindex" else "index, follow, max-image-preview:none"
             paire = adresse(publies[autre_langue], fichier.name) if fichier.name in noms[autre_langue] else None
             if robots.startswith("index"):
                 plan.append(adresse(publie, fichier.name))
