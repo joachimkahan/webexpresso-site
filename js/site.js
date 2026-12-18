@@ -242,3 +242,41 @@
         });
     }
 })();
+
+/* Bandeau des démonstrations (page Exemples) : flèches précédent / suivant qui décalent d'un site, barre de progression. */
+(function () {
+    var piste = document.getElementById('p4-piste');
+    if (!piste) return;
+    var barre = document.querySelector('.p4-progres__barre');
+    var prec = document.querySelector('[data-p4="precedent"]');
+    var suiv = document.querySelector('[data-p4="suivant"]');
+    var calme = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function maj() {
+        var max = piste.scrollWidth - piste.clientWidth;
+        var part = piste.clientWidth / piste.scrollWidth;
+        var pos = max > 0 ? piste.scrollLeft / max : 0;
+        if (barre) {
+            barre.style.transform = 'translateX(' + (pos * (1 / part - 1) * 100).toFixed(2) + '%) scaleX(' + part.toFixed(4) + ')';
+        }
+        if (prec) prec.disabled = piste.scrollLeft < 4;
+        if (suiv) suiv.disabled = piste.scrollLeft > max - 4;
+    }
+
+    function pas() {
+        var carte = piste.querySelector('.p4-piste__item');
+        if (!carte) return piste.clientWidth * 0.8;
+        var gap = parseFloat(getComputedStyle(piste.firstElementChild).columnGap) || 0;
+        return carte.getBoundingClientRect().width + gap;
+    }
+
+    function aller(sens) {
+        piste.scrollBy({ left: sens * pas(), behavior: calme.matches ? 'auto' : 'smooth' });
+    }
+
+    if (prec) prec.addEventListener('click', function () { aller(-1); });
+    if (suiv) suiv.addEventListener('click', function () { aller(1); });
+    piste.addEventListener('scroll', maj, { passive: true });
+    window.addEventListener('resize', maj, { passive: true });
+    maj();
+})();

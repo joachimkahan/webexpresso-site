@@ -1,53 +1,174 @@
-/* ajouts-demos.css : page Exemples.
-   1. « Site en ligne » : le site de Léana, seul, se lit en largeur (capture à gauche, texte à droite).
-   2. « Sites de démonstration » : chaque rangée reprend le débord du haut de page. Le haut des captures reste sur le
-      crème, une bande café au lait commence aux deux tiers de la capture et porte le texte ; un blanc crème sépare les rangées.
-   3. Un nombre impair de sites : le dernier, seul sur sa ligne, se centre. */
+/* ajouts-demos.css : page Exemples, « La vitrine » (choix de l'opérateur, 18/12).
+   1. Haut de page en deux moitiés sur le café au lait : titre et accroche à gauche ; à droite, trois sites posés
+      en cascade (Léana devant, avec son téléphone), puis sa légende « Site d'une cliente ». Bas arrondi vers la crème.
+   2. Les sept démonstrations dans un bandeau qui défile : deux sites entiers à l'écran (un sur téléphone),
+      chaque flèche décale d'un site. Script : js/site.js (bloc « Bandeau des démonstrations »). */
 
-/* ── 1. Site en ligne seul ── */
-@media (min-width: 720px) {
-    .page-exemples .exemples--seul { grid-template-columns: minmax(0, 1fr); }
-    .page-exemples .exemples--seul .exemple {
-        display: grid;
-        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-        column-gap: clamp(28px, 4vw, 56px);
-        align-items: end;
-    }
-    .page-exemples .exemples--seul .exemple__texte { flex: none; margin-top: 0; padding-bottom: 9%; }
-    .page-exemples .exemples--seul .exemple__texte .lien-suite { margin-top: 14px; }
+/* ── 1. Haut de page : deux moitiés sur le café au lait, bas en courbe douce vers la crème ── */
+.page-exemples .p4-haut {
+    background: var(--papier-lait);
+    border-radius: 0 0 50% 50% / 0 0 clamp(24px, 4vw, 64px) clamp(24px, 4vw, 64px);
+    padding-block: clamp(36px, 6vw, 88px) clamp(48px, 6vw, 88px);
+    overflow-x: clip;
 }
+.page-exemples .p4-haut__dans { display: grid; gap: clamp(36px, 6vw, 56px); }
+.page-exemples .p4-haut h1 { font-size: clamp(2.25rem, 1.3rem + 4vw, 3.75rem); max-width: 10em; }
+.page-exemples .p4-haut .accroche { margin-top: clamp(16px, 2.2vw, 26px); }
 
-/* ── 2. Démonstrations : une bande par rangée ── */
-.page-exemples #demonstrations {
-    position: relative;
-    isolation: isolate;
-    overflow-x: clip;                 /* les bandes vont d'un bord à l'autre de l'écran sans barre de défilement */
+.page-exemples .p4-vitrine { display: grid; gap: clamp(20px, 3vw, 28px); }
+.page-exemples .p4-vitrine__texte { display: flex; flex-direction: column; align-items: flex-start; }
+.page-exemples .p4-vitrine__nom { font-size: var(--taille-h3); letter-spacing: 0; line-height: 1.25; margin-top: 10px; }
+.page-exemples .p4-vitrine__texte p { margin-top: 4px; color: var(--encre); max-width: 36em; }
+.page-exemples .p4-vitrine__texte .lien-suite { margin-top: 10px; }
+
+/* La composition : trois captures posées en cascade, le téléphone devant. */
+.page-exemples .p4-compo { position: relative; aspect-ratio: 1 / 0.86; }
+.page-exemples .p4-compo__fond,
+.page-exemples .p4-compo__devant { position: absolute; }
+.page-exemples .p4-compo__fond {
+    width: 66%;
+    height: auto;
+    border-color: oklch(0.245 0.022 58 / 0.22);
+    box-shadow:
+        0 1px 1px oklch(0.245 0.022 58 / 0.10),
+        0 8px 14px -6px oklch(0.245 0.022 58 / 0.20),
+        0 22px 34px -16px oklch(0.245 0.022 58 / 0.28);
 }
-.page-exemples .exemples--cinq { row-gap: clamp(48px, 7vw, 96px); }
-.page-exemples .exemples--cinq .exemple {
-    position: relative;
-    overflow-x: visible;
-    overflow-y: clip;                 /* la bande s'arrête au bas du texte de la rangée */
-    padding: 16px 0 clamp(32px, 4vw, 52px);
-    margin-top: -16px;                /* place pour l'ombre et le léger soulèvement au survol */
+.page-exemples .p4-compo__fond--a { left: 0; top: 0; rotate: -1.6deg; }
+.page-exemples .p4-compo__fond--b { right: 0; top: 11%; rotate: 1.2deg; }
+.page-exemples a.p4-compo__devant {
+    left: 7%;
+    top: 36%;
+    width: 72%;
+    padding: 0;
+    z-index: 2;
 }
-.page-exemples .exemples--cinq .exemple__vue::before {
+.page-exemples .p4-compo__devant .exemple__grand {
+    box-shadow:
+        0 1px 1px oklch(0.245 0.022 58 / 0.12),
+        0 10px 16px -6px oklch(0.245 0.022 58 / 0.24),
+        0 30px 44px -18px oklch(0.245 0.022 58 / 0.40);
+}
+.page-exemples .p4-compo__devant .exemple__petit {
+    width: 26%;
+    right: -14%;
+    bottom: -14%;
+    box-shadow:
+        0 2px 3px oklch(0.245 0.022 58 / 0.18),
+        0 20px 30px -10px oklch(0.245 0.022 58 / 0.45);
+}
+/* Le sol de la table : une ombre au sol, très douce, sous le groupe. */
+.page-exemples .p4-compo::after {
     content: "";
     position: absolute;
-    z-index: -1;
-    top: 58%;
-    left: -100vmax;
-    right: -100vmax;
-    height: 300vh;
-    background: var(--papier-lait);
+    z-index: 0;
+    left: 6%;
+    right: 2%;
+    bottom: -3%;
+    height: 8%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, oklch(0.245 0.022 58 / 0.18), transparent);
     pointer-events: none;
 }
 
-/* ── 3. Dernier site seul sur sa ligne ── */
-@media (min-width: 720px) {
-    .exemples--cinq > .exemple:last-child:nth-child(odd) {
-        grid-column: 1 / -1;
-        justify-self: center;
-        width: calc((100% - clamp(24px, 3.4vw, 44px)) / 2);
+@media (min-width: 900px) {
+    .page-exemples .p4-haut__dans {
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        align-items: center;
+        column-gap: clamp(40px, 5vw, 72px);
     }
+    .page-exemples .p4-haut { padding-block: clamp(48px, 5vw, 72px) clamp(56px, 6vw, 88px); }
+}
+/* Téléphone : composition simplifiée (deux captures et le téléphone). */
+@media (max-width: 719px) {
+    .page-exemples .p4-compo { aspect-ratio: 1 / 0.82; }
+    .page-exemples .p4-compo__fond--a { display: none; }
+    .page-exemples .p4-compo__fond--b { width: 74%; top: 0; right: 0; }
+    .page-exemples a.p4-compo__devant { left: 0; top: 26%; width: 76%; }
+    .page-exemples .p4-compo__devant .exemple__petit { width: 27%; right: -12%; bottom: -12%; }
+}
+
+/* ── 2. Bandeau des démonstrations (sur le crème) : exactement deux sites entiers à l'écran (un sur téléphone),
+      dans la largeur de la page, bien espacés ; chaque flèche décale d'un site : l'un sort, le suivant entre. ── */
+.page-exemples .p4-demos {
+    container-type: inline-size;
+    padding-block: clamp(56px, 7vw, 96px) clamp(56px, 7vw, 96px);
+    --p4-marge: max(var(--gouttiere), (100cqw - var(--largeur)) / 2);
+    --p4-n: 1;
+    --p4-ecart: clamp(28px, 6vw, 40px);
+}
+@media (min-width: 720px) { .page-exemples .p4-demos { --p4-n: 2; --p4-ecart: clamp(56px, 7vw, 112px); } }
+.page-exemples .p4-demos .ouverture { margin-bottom: clamp(28px, 4vw, 44px); }
+
+.page-exemples .p4-piste {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: var(--p4-marge);
+    padding-block: 18px 6px;
+}
+.page-exemples .p4-piste::-webkit-scrollbar { display: none; }
+.page-exemples .p4-piste:focus-visible { outline: 3px solid var(--bleu); outline-offset: -3px; border-radius: 6px; }
+.page-exemples .p4-piste__liste {
+    display: flex;
+    gap: var(--p4-ecart);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: max-content;
+}
+.page-exemples .p4-piste__item {
+    flex: none;
+    scroll-snap-align: start;
+    width: calc((100cqw - 2 * var(--p4-marge) - (var(--p4-n) - 1) * var(--p4-ecart)) / var(--p4-n));
+    display: flex;
+}
+.page-exemples .p4-carte { width: 100%; }
+
+.page-exemples .p4-carte .exemple__texte { margin-top: 20px; }
+.page-exemples .p4-carte .exemple__texte p { max-width: 30em; }
+
+/* Commandes : barre fine et deux boutons de 48 px */
+.page-exemples .p4-commandes {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 4vw, 40px);
+    margin-top: clamp(20px, 3vw, 32px);
+}
+.page-exemples .p4-progres {
+    flex: 1;
+    height: 2px;
+    background: var(--ligne);
+    overflow: hidden;
+}
+.page-exemples .p4-progres__barre {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--bleu);
+    transform-origin: 0 50%;
+    transform: scaleX(0.4);
+}
+.page-exemples .p4-boutons { display: flex; gap: 10px; }
+.page-exemples .p4-fleche {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1.5px solid var(--ligne-forte);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--encre);
+    cursor: pointer;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+.page-exemples .p4-fleche:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; }
+.page-exemples .p4-fleche:disabled { opacity: 0.35; cursor: default; }
+@media (hover: hover) {
+    .page-exemples .p4-fleche:not(:disabled):hover { background: var(--bleu); border-color: var(--bleu); color: var(--papier-blanc); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-exemples .p4-fleche { transition: none; }
 }
