@@ -79,8 +79,52 @@
 }
 
 /* ajouts-demos.css */
-/* ajouts-demos.css : page Exemples, section « Cinq sites de démonstration à visiter » (format ordinateur + téléphone).
-   Cinq sites sur deux colonnes : le dernier, seul sur sa ligne, se centre au lieu de rester à gauche. */
+/* ajouts-demos.css : page Exemples.
+   1. « Site en ligne » : le site de Léana, seul, se lit en largeur (capture à gauche, texte à droite).
+   2. « Sites de démonstration » : chaque rangée reprend le débord du haut de page. Le haut des captures reste sur le
+      crème, une bande café au lait commence aux deux tiers de la capture et porte le texte ; un blanc crème sépare les rangées.
+   3. Un nombre impair de sites : le dernier, seul sur sa ligne, se centre. */
+
+/* ── 1. Site en ligne seul ── */
+@media (min-width: 720px) {
+    .page-exemples .exemples--seul { grid-template-columns: minmax(0, 1fr); }
+    .page-exemples .exemples--seul .exemple {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        column-gap: clamp(28px, 4vw, 56px);
+        align-items: end;
+    }
+    .page-exemples .exemples--seul .exemple__texte { flex: none; margin-top: 0; padding-bottom: 9%; }
+    .page-exemples .exemples--seul .exemple__texte .lien-suite { margin-top: 14px; }
+}
+
+/* ── 2. Démonstrations : une bande par rangée ── */
+.page-exemples #demonstrations {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;                 /* les bandes vont d'un bord à l'autre de l'écran sans barre de défilement */
+}
+.page-exemples .exemples--cinq { row-gap: clamp(48px, 7vw, 96px); }
+.page-exemples .exemples--cinq .exemple {
+    position: relative;
+    overflow-x: visible;
+    overflow-y: clip;                 /* la bande s'arrête au bas du texte de la rangée */
+    padding: 16px 0 clamp(32px, 4vw, 52px);
+    margin-top: -16px;                /* place pour l'ombre et le léger soulèvement au survol */
+}
+.page-exemples .exemples--cinq .exemple__vue::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 58%;
+    left: -100vmax;
+    right: -100vmax;
+    height: 300vh;
+    background: var(--papier-lait);
+    pointer-events: none;
+}
+
+/* ── 3. Dernier site seul sur sa ligne ── */
 @media (min-width: 720px) {
     .exemples--cinq > .exemple:last-child:nth-child(odd) {
         grid-column: 1 / -1;
