@@ -77,6 +77,8 @@
         align-items: center;
         column-gap: clamp(40px, 5vw, 72px);
     }
+    /* Le texte se cale vers le haut des écrans, pas au milieu de la vitrine (choix de l'opérateur). */
+    .page-exemples .p4-haut__texte { align-self: start; padding-top: clamp(32px, 5vw, 88px); }
     .page-exemples .p4-haut { padding-block: clamp(48px, 5vw, 72px) clamp(56px, 6vw, 88px); }
 }
 /* Téléphone : composition simplifiée (deux captures et le téléphone). */
