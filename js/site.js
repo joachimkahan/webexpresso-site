@@ -257,7 +257,7 @@
         var part = piste.clientWidth / piste.scrollWidth;
         var pos = max > 0 ? piste.scrollLeft / max : 0;
         if (barre) {
-            barre.style.transform = 'translateX(' + (pos * (1 / part - 1) * 100).toFixed(2) + '%) scaleX(' + part.toFixed(4) + ')';
+            barre.style.transform = 'translateX(' + (pos * (1 - part) * 100).toFixed(2) + '%) scaleX(' + part.toFixed(4) + ')';
         }
         if (prec) prec.disabled = piste.scrollLeft < 4;
         if (suiv) suiv.disabled = piste.scrollLeft > max - 4;
